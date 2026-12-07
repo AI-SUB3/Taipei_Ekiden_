@@ -117,7 +117,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <b>資料來源</b>
   <ul>
     <li>街景、衛星影像、3D 模型：© Google。地形：AWS Terrain Tiles（SRTM 等開放資料）。軌跡：隊內 Strava 場勘。</li>
-    <li>2026-12-07 用 <a href="https://github.com/Belluxx/Aleph" target="_blank" rel="noopener">Aleph</a> 擷取（衛星 zoom 20，網頁版縮小並壓縮）；街景是離軌跡 20 m 內最近的全景，日期是 Google 的拍攝年月，河濱有些路段沒有街景。</li>
+    <li>2026-12-07 用 <a href="https://github.com/Belluxx/Aleph" target="_blank" rel="noopener">Aleph</a> 擷取（衛星 zoom 20，網頁版縮小並壓縮）；街景是離軌跡 20 m 內最近的全景（第 2、3 棒只取河濱步道上的全景），日期是 Google 的拍攝年月，河濱有些路段沒有街景。</li>
     <li>僅供隊內場勘參考。</li>
   </ul>
 </div></footer>
@@ -148,7 +148,8 @@ async function load(){
     $('ttl').textContent=`${D.name}・${(D.dist/1000).toFixed(2)} km`;
     document.title=`第${n}棒 沿路實景資料・我們的台北驛傳（工作人員版）`;
     $('rng').max=D.stops.length-1;
-    $('gap').textContent=D.gaps?`這一棒每 25 m 檢查一次，有 ${D.gaps} 處 20 m 內沒有街景（多在河濱步道）；這些地方用最近的一站代替或跳過。`:'';
+    {const holes=[];for(let k=1;k<D.stops.length;k++){const a=D.stops[k-1].m,b=D.stops[k].m;if(b-a>250)holes.push(`${(a/1000).toFixed(1)}–${(b/1000).toFixed(1)} km`);}
+     $('gap').textContent=(n===2||n===3?'這一棒全程在河濱，只收河濱步道上的全景（排除有路名或明顯高於河濱的高架道路、橋面）。':'')+(holes.length?`這些路段 Google 沒有可用的街景，地圖上沒有白點：${holes.join('、')}。`:'');}
     $('dl').innerHTML=`<a href="dl/leg${n}.gpx" download>下載第${n}棒 GPX 軌跡</a><a href="../#leg${n}">看第${n}棒路線說明</a>`;
     drawMap(); reset3D();
   }
