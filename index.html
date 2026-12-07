@@ -54,6 +54,7 @@ a{color:inherit}
     <div class="kv" id="kv"></div>
     <p class="mut" style="font-size:13px;margin-top:14px" id="tot"></p>
     <p class="vnote">另有給選手看的版本（不含沿途路點、注意事項與規劃表）：<a href="runner/">打開選手版</a></p>
+    <p class="vnote">每一棒的衛星圖、地形、每 100 m 街景與 3D 模型：<a href="routes/">打開沿路實景資料</a></p>
   </div>
   <div class="fig" id="ov"><svg></svg></div>
 </div></header>
@@ -300,6 +301,7 @@ document.getElementById('legs').innerHTML = LEGS.map((l,i)=>{
   <h2>${A.n} → ${l.a===l.b?'折返 → ':''}${B.n}・${l.dist.toFixed(2)} km</h2>
   <div class="who"><span><b>A 隊</b>${ROSTER.A.r[i]}</span><span><b>B 隊</b>${ROSTER.B.r[i]}</span><span><b>名單距離</b>${ROSTER.dist[i]} km</span></div>
   <div class="links">${links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener"><span>${t}</span></a>`).join('')}</div>
+  <p class="vnote" style="margin:0 0 4px">沿路衛星圖、每 100 m 街景、3D 模型：<a href="routes/#leg${i+1}">打開${l.name}沿路實景資料</a></p>
   ${l.plan?'<p class="planbar">預定路線：依 OpenStreetMap 路網推估，尚未場勘。12/7 場勘後換成實際軌跡。</p>':''}
   <div class="lg">
     <div class="ca"><div class="fig lm" id="m${i}"><svg></svg></div><div class="fig prof" id="pf${i}"><svg></svg></div></div>
