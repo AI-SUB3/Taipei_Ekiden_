@@ -65,6 +65,31 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--l2);outline-off
 .small{font-size:13px;color:var(--mut)}
 button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 </style>
+<style>
+.roster .rt{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.rt th,.rt td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.rt th{font-size:13px;color:var(--mut);font-weight:500}
+.rt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt td.n small{display:block;font-size:12px;color:var(--mut)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.rt th,.rt td{padding:9px 6px}.rt tfoot b{font-size:20px}.rt td.nm{font-size:16px}}
+.rt td.bn{white-space:nowrap;font-weight:700}
+.rt .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
+.rt td.nm{font-weight:700;font-size:17px}
+.rt tfoot td{border-bottom:0;padding-top:14px}
+.rt tfoot b{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.diff{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:var(--l2s);color:var(--l2);font-weight:700;font-size:14px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.who span{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--card);font-size:15px}
+.who b{font-size:12px;color:var(--mut);font-weight:700}
+</style>
+<section class="band roster"><div class="wrap">
+  <h2>出賽名單</h2>
+  <p class="mut" style="margin:0">兩隊各五棒。距離欄大字是名單上的距離，小字是場勘量到或地圖推估的距離；預估時間照名單抄錄。</p>
+  <div class="scroll"><table class="rt" id="rt"></table></div>
+  <span class="diff" id="rdiff"></span>
+</div></section>
+
 <section class="band plan"><div class="wrap">
   <h2>交棒時間規劃</h2>
   <p class="mut" style="margin:0">填起跑時間和每棒預估配速，下面會算出每個交棒點的到達時刻，方便排接駁和暖身。</p>
@@ -186,6 +211,12 @@ document.getElementById('sash').innerHTML = LEGS.map((l,i)=>`<a href="#leg${i+1}
 document.getElementById('kv').innerHTML = LEGS.map((l,i)=>`<div style="border-color:${COL[i]}"><b>${l.dist.toFixed(2)} km${l.plan?'<i>預定</i>':''}</b><span>${i+1}棒・${ST[l.a].n} → ${ST[l.b].n}</span></div>`).join('');
 document.getElementById('tot').textContent = `總長約 ${TOTAL.toFixed(2)} km（台視 → 貓空站）。第 2、5 棒是預定路線，今天場勘後更新。`;
 
+const ROSTER={A:{name:'A 隊',r:['Lulu','岑','Lexie','Wan','Aaron'],t:'2:16:48'},B:{name:'B 隊',r:['Anna','CT','安安','岢昕','阿泰'],t:'2:10:27'},dist:['6','5','5','3.3','4.5']};
+const hms=s=>s.split(':').reduce((a,v)=>a*60+(+v),0);
+{const dA=hms(ROSTER.A.t), dB=hms(ROSTER.B.t), dd=Math.abs(dA-dB);
+ document.getElementById('rt').innerHTML=`<thead><tr><th>棒次</th><th>A 隊</th><th>B 隊</th><th style="text-align:right">距離</th></tr></thead><tbody>${LEGS.map((l,i)=>`<tr><td class="bn"><span class="dot" style="background:${COL[i]}"></span><a href="#leg${i+1}">${i+1}棒</a></td><td class="nm">${ROSTER.A.r[i]}</td><td class="nm">${ROSTER.B.r[i]}</td><td class="n">${ROSTER.dist[i]} km<small>${l.plan?'推估':'場勘'} ${l.dist.toFixed(2)}</small></td></tr>`).join('')}</tbody><tfoot><tr><td class="small">預估總時間</td><td><b>${ROSTER.A.t}</b></td><td><b>${ROSTER.B.t}</b></td><td></td></tr></tfoot>`;
+ document.getElementById('rdiff').textContent=`兩隊預估時間差 ${Math.floor(dd/60)} 分 ${dd%60} 秒（${dA>dB?'B':'A'} 隊較快）`;}
+
 // leg sections
 document.getElementById('legs').innerHTML = LEGS.map((l,i)=>{
   const A=ST[l.a], B=ST[l.b];
@@ -194,6 +225,7 @@ document.getElementById('legs').innerHTML = LEGS.map((l,i)=>{
 <section class="band leg" id="leg${i+1}"><div class="wrap">
   <span class="tag" style="background:${COL[i]}">${l.name}${l.plan?'・預定路線':''}</span>
   <h2>${A.n} → ${l.a===l.b?'折返 → ':''}${B.n}・${l.dist.toFixed(2)} km</h2>
+  <div class="who"><span><b>A 隊</b>${ROSTER.A.r[i]}</span><span><b>B 隊</b>${ROSTER.B.r[i]}</span><span><b>名單距離</b>${ROSTER.dist[i]} km</span></div>
   <div class="links">${links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener"><span>${t}</span></a>`).join('')}</div>
   ${l.plan?'<p class="planbar">預定路線：依 OpenStreetMap 路網推估，尚未場勘。12/7 場勘後換成實際軌跡。</p>':''}
   <div class="lg">
@@ -314,13 +346,18 @@ plan();
   body{font-size:10.5pt}
   .hero{grid-template-columns:minmax(0,1fr)!important;gap:4mm}
   #ov{height:178mm!important}
-  .plan{break-before:page;background:none}
+  .roster{break-before:page}
+  .scroll{overflow:visible}
+  .rt tr{break-inside:avoid}
+  .who{margin-top:4px}.who span{padding:2px 10px;font-size:10pt}
+  .plan{background:none;break-before:page}
+  .rt{font-size:10pt}.rt th,.rt td{padding:5px 8px}.rt tfoot b{font-size:15pt}
   .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pc{border:1px solid #ddd;border-top-width:5px;break-inside:avoid}
   .pc button{display:none}
   .leg{break-before:page;border:0}
   .lg{display:block!important;margin-top:3mm}
-  .lm{height:64mm!important}
+  .lm{height:58mm!important}
   .prof{height:17mm;margin-top:0}
   .lg>.st{margin:2mm 0}
   .tag{margin-bottom:2px}
