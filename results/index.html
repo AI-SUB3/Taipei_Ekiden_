@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我們的台北驛傳・成績中心</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 我們的台北驛傳・成績中心
+   VOICE: 轉播中心的速報板：一眼看出誰領先、差多少
+   IDEA: 箱根的「中繼所回報 → 中心輸入」；區間賞到成績齊了才揭曉，5區叫「山神」
+   COLOUR+TYPE: 沿用主站：白底墨字，五棒五色；A隊洋紅、B隊天藍。Noto Sans TC */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5d6470,#9aa2ae);--line:light-dark(#e4e6ea,#2a2e35);--card:light-dark(#f5f6f8,#1a1d22);--l1:#d7263d;--l2:#0f8a6e;--l3:#e89a0c;--l4:#6b3fa0;--l5:#1f5fbf;--A:#be185d;--B:#0369a1;--As:light-dark(#fce7f0,#3a1526);--Bs:light-dark(#e0f0fa,#10283a);--gold:#b8860b;--bad:#c62828}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,14px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:900;margin:0 0 8px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.15;font-weight:900;margin:0 0 6px}
+h3{font-size:16px;margin:14px 0 6px}
+.mut{color:var(--mut)}.small{font-size:13px}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:6px 12px;font-weight:700}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--l2);outline-offset:2px}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+input.bad{border-color:var(--bad);background:light-dark(#fdecea,#3a1414)}
+.ver{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg);margin-bottom:10px}
+.tA{color:var(--A)}.tB{color:var(--B)}
+.chip{display:inline-block;color:#fff;font-weight:900;border-radius:4px;padding:0 7px;font-size:14px;line-height:1.6}
+.cA{background:var(--A)}.cB{background:var(--B)}
+/* status */
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.st{border-radius:12px;padding:12px 16px;border-left:6px solid}
+.st.A{background:var(--As);border-color:var(--A)}.st.B{background:var(--Bs);border-color:var(--B)}
+.st b.big{display:block;font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.1}
+.st span{font-size:14px}
+.lead{margin-top:12px;font-size:clamp(18px,2.6vw,24px);font-weight:900}
+.view{background:light-dark(#fff7d6,#33290d);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+/* entry */
+.entry{background:var(--card)}
+.qe{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.qe textarea{flex:1 1 260px;font:18px/1.4 "Noto Sans TC",system-ui,sans-serif;padding:10px 12px;margin:0;min-height:0;resize:vertical}
+.qe button{font-size:16px;padding:10px 18px}
+#qmsg{min-height:1.5em;font-size:14px;font-weight:700}
+.grid{width:100%;border-collapse:collapse;margin-top:12px}
+.grid th,.grid td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:middle}
+.grid th{font-size:13px;color:var(--mut);font-weight:700}
+.grid td.cp b{display:block;font-size:15px}.grid td.cp span{font-size:12px;color:var(--mut)}
+.cell{display:flex;gap:6px;align-items:center}
+.cell input{width:7.2em;font-size:16px;text-align:center}
+.cell button{padding:5px 8px;font-size:13px;white-space:nowrap}
+.cell .x{border:0;background:none;color:var(--mut);padding:4px 6px;font-size:16px}
+.cell .x:hover{color:var(--bad);background:none}
+.cell .mt{display:none}
+@media(max-width:640px){.grid thead{display:none}.grid tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;border-bottom:1px solid var(--line);padding:6px 0}.grid td{border:0;padding:0}.grid td.cp{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}.grid td.cp b{display:inline}.grid .rep{display:none}.cell{gap:4px}.cell .mt{display:inline-block;padding:0 5px}.cell input{width:auto;flex:1 1 0;padding:6px 4px;font-size:15px}.cell button.now{padding:5px 5px;font-size:12px}.cell .x{padding:2px}}
+/* results table */
+.res{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.res th,.res td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.res th{font-size:12.5px;color:var(--mut)}
+.res td.leg{border-left:6px solid;padding-left:10px;white-space:nowrap}
+.res td.leg b{display:block}.res td.leg span{font-size:12px;color:var(--mut)}
+.res .rn{font-weight:700;display:block}.res .t{font-size:18px;font-weight:900;display:block;line-height:1.2}.res .sub{font-size:12.5px;color:var(--mut);display:block}
+.res .win{color:var(--gold)}
+.res td.gap{font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media(max-width:720px){.res{font-size:14px}.res .t{font-size:16px}.res td,.res th{padding:7px 4px}}
+/* awards */
+.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.award{border-radius:12px;padding:14px 16px;border:2px solid var(--gold);background:light-dark(#fffaf0,#221d10);position:relative;animation:pop .5s ease-out}
+.award .ttl{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.08em}
+.award .who{font-size:26px;font-weight:900;line-height:1.2;margin:2px 0}
+.award .tm{font-size:15px}
+.award.god{border-color:var(--l5);background:linear-gradient(160deg,light-dark(#e8f0ff,#101c33),light-dark(#fff,#121417));grid-column:span 2}
+.award.god .ttl{color:var(--l5);font-size:15px}
+.award.god .who{font-size:34px}
+.award.god .ttl::before{content:"⛰ "}
+@media(max-width:480px){.award.god{grid-column:auto}}
+.award.overall{border-color:var(--ink);background:var(--card)}
+.award.overall .ttl{color:var(--ink)}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+#awn{font-size:14px;color:var(--mut)}
+/* report protocol */
+.proto{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.proto th,.proto td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.proto th{font-size:12.5px;color:var(--mut)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:4px;padding:1px 5px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+textarea{width:100%;min-height:9em;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin-top:8px}
+.names label{display:flex;gap:6px;align-items:center;font-size:14px}
+.names input{width:100%}
+details summary{cursor:pointer;font-weight:700}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 36px}
+.ro .entry,.ro details{display:none}
+@media print{.entry,.tools,details{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <div id="viewbar"></div>
+  <span class="ver">成績中心</span>
+  <h1>我們的台北驛傳・往路速報</h1>
+  <p class="mut" style="margin:0">各點拍攝人員在 LINE 群回報通過時刻，紀錄員在這頁輸入，成績、差距和區間賞會自動算出來。</p>
+  <div class="status" id="status"></div>
+  <div class="lead" id="lead"></div>
+</div></header>
+
+<section class="band entry"><div class="wrap">
+  <h2>輸入通過時刻</h2>
+  <p class="small mut" style="margin:0">最快的方式：把 LINE 群裡的回報直接貼進來（可一次貼多行），或照格式打 <code>A3 08:12:05</code>。在現場的人可以直接按「現在」。</p>
+  <div class="qe"><textarea id="q" rows="1" placeholder="例：C7 A3 08:12:05" autocomplete="off" aria-label="快速輸入"></textarea><button type="button" id="qgo">送出</button></div>
+  <div id="qmsg" aria-live="polite"></div>
+  <div class="scroll"><table class="grid" id="grid"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>各區成績</h2>
+  <p class="small mut" style="margin:0">區間時間＝本區抵達時刻減前一區抵達時刻；差距用累計時間比，兩隊不同時起跑也算得對。金色是該區較快的人。</p>
+  <div class="scroll"><table class="res" id="res"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>區間賞</h2>
+  <p id="awn"></p>
+  <div class="aw" id="aw"></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <div class="g2">
+    <div>
+      <h2>回報方式</h2>
+      <p class="small" style="margin:0 0 6px">跑者<b>抵達交棒點（手碰到下一棒）的那一刻</b>看手機時間，在 LINE 群傳一行：</p>
+      <p style="margin:6px 0;font-size:18px"><code>機位 隊伍棒次 時:分:秒</code>　例 <code>C4 A1 07:25:12</code></p>
+      <table class="proto"><thead><tr><th>誰回報</th><th>回報什麼</th><th>代碼</th></tr></thead><tbody>
+        <tr><td>C1 台視</td><td>起跑時刻</td><td><code>A0</code> <code>B0</code></td></tr>
+        <tr><td>C4 福和橋下</td><td>1棒抵達（交給 2棒）</td><td><code>A1</code> <code>B1</code></td></tr>
+        <tr><td>C5 折返點</td><td>2棒折返（選填）</td><td><code>AT</code> <code>BT</code></td></tr>
+        <tr><td>C4 福和橋下</td><td>2棒抵達（交給 3棒）</td><td><code>A2</code> <code>B2</code></td></tr>
+        <tr><td>C7 寶橋下</td><td>3棒抵達（交給 4棒）</td><td><code>A3</code> <code>B3</code></td></tr>
+        <tr><td>C9 政大校門</td><td>4棒抵達（交給 5棒）</td><td><code>A4</code> <code>B4</code></td></tr>
+        <tr><td>C12 貓空站</td><td>5棒衝線</td><td><code>A5</code> <code>B5</code></td></tr>
+      </tbody></table>
+      <p class="small mut">所有人的手機時間要設成「自動」。漏看秒數就只報到分，例 <code>A3 08:12</code>，事後再補。</p>
+    </div>
+    <div>
+      <h2>分享速報</h2>
+      <p class="small mut" style="margin:0">下面的文字可以直接貼到 LINE 群。「成績連結」會把目前的成績打包進網址，別人點開就看得到同一份成績（只能看，不能改）。</p>
+      <div class="tools"><button type="button" id="cp">複製速報文字</button><button type="button" id="cl">複製成績連結</button></div>
+      <div id="cpmsg" class="small" aria-live="polite"></div>
+      <textarea id="txt" readonly aria-label="速報文字"></textarea>
+      <details style="margin-top:14px" class="rwd"><summary>跑者名單、起跑設定、清除資料</summary>
+        <div class="names" id="names"></div>
+        <p class="small mut">名單改了會立刻套用到成績表和區間賞。</p>
+        <div class="tools"><button type="button" id="reset">清除所有成績</button></div>
+      </details>
+    </div>
+  </div>
+  <p class="small mut" style="margin-top:18px">成績存在輸入那台裝置的瀏覽器裡。比賽當天請指定一位紀錄員、用同一台手機輸入，其他人看 LINE 速報或成績連結。<a href="../">回工作人員版</a></p>
+</div></section>
+
+<script>
+{
+const LEGS=[
+ {n:'1區',a:'台視',b:'福和橋下',d:5.64,c:'var(--l1)',rep:'C4'},
+ {n:'2區',a:'福和橋下',b:'折返 → 福和橋下',d:4.92,c:'var(--l2)',rep:'C4'},
+ {n:'3區',a:'福和橋下',b:'寶橋下',d:5.51,c:'var(--l3)',rep:'C7'},
+ {n:'4區',a:'寶橋下',b:'政大校門',d:3.63,c:'var(--l4)',rep:'C9'},
+ {n:'5區',a:'政大校門',b:'貓空站',d:4.92,c:'var(--l5)',rep:'C12'}];
+const T=['A','B'];
+const PRED={A:'2:16:48',B:'2:10:27'};
+const DEF={names:{A:['Lulu','岑','Lexie','Wan','Aaron'],B:['Anna','CT','安安','岢昕','阿泰']},start:{A:null,B:null},arr:{A:[null,null,null,null,null],B:[null,null,null,null,null]},turn:{A:null,B:null},ts:0};
+const KEY='ekiden-results-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+function sane(o){const d=clone(DEF); if(!o||typeof o!=='object') return d;
+  for(const t of T){ if(o.names&&Array.isArray(o.names[t])) d.names[t]=d.names[t].map((v,i)=>typeof o.names[t][i]==='string'&&o.names[t][i].trim()?o.names[t][i].slice(0,20):v);
+    if(o.start&&Number.isFinite(o.start[t])) d.start[t]=o.start[t];
+    if(o.turn&&Number.isFinite(o.turn[t])) d.turn[t]=o.turn[t];
+    if(o.arr&&Array.isArray(o.arr[t])) d.arr[t]=d.arr[t].map((v,i)=>Number.isFinite(o.arr[t][i])?o.arr[t][i]:null); }
+  d.ts=Number.isFinite(o.ts)?o.ts:0; return d;}
+// view mode from link
+let RO=false, S;
+const h=location.hash.match(/^#d=(.+)$/);
+if(h){ try{ S=sane(JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h[1])))))); RO=true; }catch(e){ S=null; } }
+if(!S){ try{ S=sane(JSON.parse(localStorage.getItem(KEY)||'null')); }catch(e){ S=clone(DEF); } }
+if(RO){ document.body.classList.add('ro'); document.getElementById('viewbar').innerHTML=`<div class="view">這是分享出來的成績快照（${S.ts?esc(hm(S.ts)):'—'} 更新），只能看，不能改。要看最新成績，請等 LINE 群的新連結。</div>`; }
+function save(){ if(RO) return; S.ts=nowSec(); try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+
+// time helpers (seconds of day)
+function nowSec(){const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds();}
+function parseT(s){ s=String(s).trim().replace(/：/g,':').replace(/\./g,':'); if(!s) return undefined;
+  let m=s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/)||s.match(/^(\d{2})(\d{2})(\d{2})?$/);
+  if(!m) return NaN; const H=+m[1],M=+m[2],X=m[3]?+m[3]:0; if(H>23||M>59||X>59) return NaN; return H*3600+M*60+X; }
+function hms(t){ if(t==null) return ''; return String(Math.floor(t/3600)).padStart(2,'0')+':'+String(Math.floor(t%3600/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); }
+function hm(t){ return String(Math.floor(t/3600)%24).padStart(2,'0')+':'+String(Math.floor(t%3600/60)).padStart(2,'0'); }
+function dur(s){ if(s==null||!isFinite(s)) return '—'; s=Math.round(s); const neg=s<0; s=Math.abs(s); const H=Math.floor(s/3600),M=Math.floor(s%3600/60),X=s%60; return (neg?'-':'')+(H?H+':'+String(M).padStart(2,'0'):M)+':'+String(X).padStart(2,'0'); }
+function gapTxt(s){ s=Math.round(Math.abs(s)); const M=Math.floor(s/60),X=s%60; return M?`${M} 分 ${X} 秒`:`${X} 秒`; }
+const pace=(s,d)=>{ if(s==null||s<=0) return '—'; const p=s/d; return Math.floor(p/60)+':'+String(Math.round(p%60)).padStart(2,'0').replace('60','59')+' /km'; };
+const predSec=t=>{const [a,b,c]=PRED[t].split(':').map(Number);return a*3600+b*60+c;};
+
+// derived
+function legTime(t,i){ const a=S.arr[t][i]; const p=i===0?S.start[t]:S.arr[t][i-1]; return (a!=null&&p!=null)? a-p : null; }
+function cum(t,i){ const a=S.arr[t][i]; return (a!=null&&S.start[t]!=null)? a-S.start[t] : null; }
+function lastDone(t){ let k=-1; for(let i=0;i<5;i++) if(S.arr[t][i]!=null) k=i; return k; }
+
+// entry grid
+const CPS=[{k:'s',n:'起跑',sub:'台視',rep:'C1',code:'0'},{k:0,n:'1棒抵達',sub:'福和橋下',rep:'C4',code:'1'},{k:'t',n:'2棒折返',sub:'選填',rep:'C5',code:'T'},{k:1,n:'2棒抵達',sub:'福和橋下',rep:'C4',code:'2'},{k:2,n:'3棒抵達',sub:'寶橋下',rep:'C7',code:'3'},{k:3,n:'4棒抵達',sub:'政大校門',rep:'C9',code:'4'},{k:4,n:'5棒衝線',sub:'貓空站',rep:'C12',code:'5'}];
+const getV=(t,k)=>k==='s'?S.start[t]:k==='t'?S.turn[t]:S.arr[t][k];
+function setV(t,k,v){ if(k==='s'){ S.start[t]=v; const o=t==='A'?'B':'A'; if(v!=null&&S.start[o]==null) S.start[o]=v; } else if(k==='t') S.turn[t]=v; else S.arr[t][k]=v; }
+if(!RO){
+document.getElementById('grid').innerHTML=`<thead><tr><th>回報點</th><th class="rep">機位</th><th><span class="chip cA">A 隊</span></th><th><span class="chip cB">B 隊</span></th></tr></thead><tbody>`+
+ CPS.map((c,r)=>`<tr><td class="cp"><b>${c.n}</b><span>${c.sub}・代碼 ${c.code}</span></td><td class="rep">${c.rep}</td>`+
+ T.map(t=>`<td><div class="cell"><span class="chip c${t} mt">${t}</span><input id="i-${t}-${r}" inputmode="numeric" placeholder="時:分:秒" aria-label="${t}隊 ${c.n}"><button type="button" class="now" data-t="${t}" data-r="${r}">現在</button><button type="button" class="x" data-t="${t}" data-r="${r}" aria-label="清除">×</button></div></td>`).join('')+`</tr>`).join('')+`</tbody>`;
+document.getElementById('grid').addEventListener('change',e=>{ const m=e.target.id&&e.target.id.match(/^i-([AB])-(\d)$/); if(!m) return; const v=parseT(e.target.value); if(Number.isNaN(v)){ e.target.classList.add('bad'); return; } e.target.classList.remove('bad'); setV(m[1],CPS[+m[2]].k,v===undefined?null:v); save(); render(); });
+document.getElementById('grid').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const t=b.dataset.t,r=+b.dataset.r; setV(t,CPS[r].k,b.classList.contains('now')?nowSec():null); save(); render(); });
+}
+// quick entry
+function quick(text){
+  const out=[]; let ok=0;
+  for(let line of String(text).split(/\n+/)){ line=line.trim(); if(!line) continue;
+    const m=line.replace(/^C\d+\s*/i,'').match(/^([AaBb])\s*-?\s*([0-5]|[Tt]|折|起|[Ss])\s*[,，\s]\s*([\d:：.]+)\s*$/);
+    if(!m){ out.push(`看不懂：「${line}」`); continue; }
+    const t=m[1].toUpperCase(); const c=m[2].toUpperCase(); const v=parseT(m[3]);
+    if(!Number.isFinite(v)){ out.push(`時間格式不對：「${line}」`); continue; }
+    const k=(c==='0'||c==='S'||c==='起')?'s':(c==='T'||c==='折')?'t':(+c-1);
+    setV(t,k,v); ok++; out.push(`✓ ${t}隊 ${k==='s'?'起跑':k==='t'?'2棒折返':(k+1)+'棒抵達'} ${hms(v)}`);
+  }
+  if(ok){ save(); render(); }
+  return out;
+}
+if(!RO){
+const q=document.getElementById('q'), qm=document.getElementById('qmsg');
+const go=()=>{ const r=quick(q.value); qm.textContent=r.join('　'); qm.style.color=r.some(x=>!x.startsWith('✓'))?'var(--bad)':'var(--l2)'; if(r.length&&r.every(x=>x.startsWith('✓'))) q.value=''; };
+document.getElementById('qgo').addEventListener('click',go);
+q.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); go(); } });
+q.addEventListener('paste',()=>setTimeout(()=>{ if(/\n/.test(q.value)) go(); },0));
+}
+
+// names editor
+function renderNames(){ const box=document.getElementById('names'); box.innerHTML=T.map(t=>S.names[t].map((n,i)=>`<label><span class="chip c${t}">${t}${i+1}</span><input data-t="${t}" data-i="${i}" maxlength="20" value="${esc(n)}"${RO?' disabled':''}></label>`).join('')).join('');
+  // interleave columns A|B per row
+  const inputs=[...box.children]; box.innerHTML=''; for(let i=0;i<5;i++){ box.appendChild(inputs[i]); box.appendChild(inputs[5+i]); } }
+renderNames();
+document.getElementById('names').addEventListener('change',e=>{ const t=e.target.dataset.t,i=+e.target.dataset.i; if(!t) return; const v=e.target.value.trim(); S.names[t][i]=v?v.slice(0,20):DEF.names[t][i]; save(); render(); });
+let armed=0; const rb=document.getElementById('reset');
+rb.addEventListener('click',()=>{ if(Date.now()-armed<4000){ const n=S.names; S=clone(DEF); S.names=n; save(); render(); rb.textContent='已清除'; armed=0; setTimeout(()=>rb.textContent='清除所有成績',2000);} else { armed=Date.now(); rb.textContent='再按一次確認清除'; setTimeout(()=>{ if(armed&&Date.now()-armed>=3900){ rb.textContent='清除所有成績'; } },4000);} });
+
+// render
+function render(){
+  // inputs
+  if(!RO) CPS.forEach((c,r)=>T.forEach(t=>{ const el=document.getElementById(`i-${t}-${r}`); if(document.activeElement!==el){ const v=getV(t,c.k); el.value=v==null?'':hms(v); el.classList.remove('bad'); } }));
+  // status
+  const now=nowSec();
+  document.getElementById('status').innerHTML=T.map(t=>{ const k=lastDone(t); const nm=S.names[t];
+    let big,sub;
+    if(S.start[t]==null){ big='尚未起跑'; sub=`1棒 ${esc(nm[0])} 準備中`; }
+    else if(k===4){ big=dur(cum(t,4)); sub=`完賽・預估 ${PRED[t]}（${cum(t,4)-predSec(t)<=0?'快':'慢'} ${dur(Math.abs(cum(t,4)-predSec(t)))}）`; }
+    else { const runFrom=k<0?S.start[t]:S.arr[t][k]; const el=RO?null:now-runFrom; big=`${k+2}棒 ${esc(nm[k+1])}`; sub=`${LEGS[k+1].a} → ${LEGS[k+1].b}`+(el!=null&&el>=0&&el<4*3600?`・本區已跑 <span class="num">${dur(el)}</span>`:'')+(k>=0?`・累計 ${dur(cum(t,k))}`:''); }
+    return `<div class="st ${t}"><span class="chip c${t}">${t} 隊</span><b class="big num">${big}</b><span>${sub}</span></div>`; }).join('');
+  // lead: latest common checkpoint
+  let c=-1; for(let i=0;i<5;i++) if(cum('A',i)!=null&&cum('B',i)!=null) c=i;
+  const L=document.getElementById('lead');
+  if(c<0){ L.textContent=''; }
+  else { const g=cum('A',c)-cum('B',c); const at=c===4?'終點':LEGS[c].b.replace('折返 → ','');
+    L.innerHTML= g===0?`${at}：兩隊同秒！`:`${at}：<span class="${g<0?'tA':'tB'}">${g<0?'A':'B'} 隊</span>領先 ${gapTxt(g)}`+(c===4?`，往路優勝！`:''); }
+  // results table
+  let rows=`<thead><tr><th>區間</th>${T.map(t=>`<th><span class="chip c${t}">${t} 隊</span></th>`).join('')}<th>差距</th></tr></thead><tbody>`;
+  for(let i=0;i<5;i++){ const lt={A:legTime('A',i),B:legTime('B',i)}; const both=lt.A!=null&&lt.B!=null; const best=both?Math.min(lt.A,lt.B):null;
+    rows+=`<tr><td class="leg" style="border-left-color:${LEGS[i].c}"><b>${LEGS[i].n}</b><span>${LEGS[i].a} → ${LEGS[i].b}<br>${LEGS[i].d.toFixed(2)} km</span></td>`;
+    for(const t of T){ const x=lt[t]; const w=both&&x===best; const extra=(i===1&&S.turn[t]!=null&&S.arr[t][0]!=null)?`<span class="sub">折返 ${dur(S.turn[t]-S.arr[t][0])}</span>`:'';
+      rows+=`<td><span class="rn${w?' win':''}">${w?'★ ':''}${esc(S.names[t][i])}</span><span class="t num${w?' win':''}">${x==null?'—':dur(x)}</span><span class="sub num">${x==null?'':pace(x,LEGS[i].d)}${cum(t,i)!=null?'・累計 '+dur(cum(t,i)):''}</span>${extra}</td>`; }
+    const ca=cum('A',i),cb=cum('B',i); let g='—'; if(ca!=null&&cb!=null){ const d=ca-cb; g=d===0?'同秒':`<span class="${d<0?'tA':'tB'}">${d<0?'A':'B'} +${dur(Math.abs(d))}</span>`; }
+    rows+=`<td class="gap num">${g}${both&&lt.A!==lt.B?`<span class="sub">本區 ${lt.A<lt.B?'A':'B'} 快 ${dur(Math.abs(lt.A-lt.B))}</span>`:''}</td></tr>`; }
+  document.getElementById('res').innerHTML=rows+'</tbody>';
+  // awards: only when both teams have that leg
+  let aw='', n=0;
+  for(let i=0;i<5;i++){ const a=legTime('A',i),b=legTime('B',i); if(a==null||b==null) continue; n++;
+    const best=Math.min(a,b); const win=T.filter(t=>legTime(t,i)===best);
+    const who=win.map(t=>`<span class="${'t'+t}">${esc(S.names[t][i])}</span>`).join('、');
+    aw+= i===4 ? `<div class="award god"><div class="ttl">5區・山神</div><div class="who">${who}</div><div class="tm num">${dur(best)}・${pace(best,LEGS[4].d)}・政大校門 → 貓空站，爬升約 275 m</div></div>`
+               : `<div class="award"><div class="ttl">${LEGS[i].n}・區間賞</div><div class="who">${who}</div><div class="tm num">${dur(best)}・${pace(best,LEGS[i].d)}</div></div>`; }
+  if(cum('A',4)!=null&&cum('B',4)!=null){ const a=cum('A',4),b=cum('B',4); const w=a===b?'兩隊同秒':(a<b?'A':'B')+' 隊';
+    aw+=`<div class="award overall"><div class="ttl">往路優勝</div><div class="who">${w}</div><div class="tm num">A ${dur(a)}・B ${dur(b)}${a!==b?'・差 '+gapTxt(a-b):''}</div></div>`; }
+  document.getElementById('aw').innerHTML=aw;
+  document.getElementById('awn').textContent= n===5?'五區區間賞全部揭曉。':`兩隊該區成績都進來才會揭曉。已揭曉 ${n}／5，5區的區間賞叫「山神」。`;
+  // text
+  const lines=[`【我們的台北驛傳 速報】${S.ts?hm(S.ts)+' 更新':''}`];
+  if(c>=0) lines.push(L.textContent);
+  for(let i=0;i<5;i++){ const a=legTime('A',i),b=legTime('B',i); if(a==null&&b==null) continue;
+    const pa=a==null?'—':dur(a), pb=b==null?'—':dur(b);
+    let s=`${LEGS[i].n} A ${S.names.A[i]} ${pa}｜B ${S.names.B[i]} ${pb}`;
+    if(a!=null&&b!=null){ const best=Math.min(a,b); s+=`　${i===4?'⛰山神':'區間賞'}：${T.filter(t=>legTime(t,i)===best).map(t=>S.names[t][i]).join('、')}`; }
+    lines.push(s); }
+  for(const t of T){ const k=lastDone(t); if(k>=0) lines.push(`${t}隊 ${k===4?'完賽':(k+1)+'棒結束'} 累計 ${dur(cum(t,k))}`); }
+  document.getElementById('txt').value=lines.join('\n');
+}
+render();
+if(!RO) setInterval(()=>{ if(!document.hidden) render(); },1000);
+// copy helpers
+const msg=document.getElementById('cpmsg');
+async function copy(s,label){ try{ await navigator.clipboard.writeText(s); msg.textContent=`已複製${label}`; }catch(e){ const ta=document.getElementById('txt'); ta.value=s; ta.removeAttribute('readonly'); ta.select(); try{ document.execCommand('copy'); msg.textContent=`已複製${label}`; }catch(e2){ msg.textContent='沒辦法自動複製，請長按下面的文字自己複製'; } ta.setAttribute('readonly',''); } }
+document.getElementById('cp').addEventListener('click',()=>{ render(); copy(document.getElementById('txt').value,'速報文字'); });
+document.getElementById('cl').addEventListener('click',()=>{ const d=btoa(unescape(encodeURIComponent(JSON.stringify(S)))); const url='https://ai-sub3.github.io/Taipei_Ekiden_/results/#d='+encodeURIComponent(d); copy(document.getElementById('txt').value.split('\n')[0]+'\n'+url,'成績連結'); });
+addEventListener('hashchange',()=>location.reload());
+}
+</script>
+</body>
+</html>
