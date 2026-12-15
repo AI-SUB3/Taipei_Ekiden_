@@ -54,9 +54,26 @@ a{color:inherit}
     <div class="kv" id="kv"></div>
     <p class="mut" style="font-size:13px;margin-top:14px" id="tot"></p>
     
+    
   </div>
   <div class="fig" id="ov"><svg></svg></div>
 </div></header>
+<style>
+.todo{margin-top:18px;border:2px solid var(--ink);border-radius:12px;padding:12px 16px}
+.todo h2{font-size:20px;margin:0}
+.todo h3{margin:8px 0 2px;font-size:14px;color:var(--mut)}
+.todo .tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+@media(max-width:520px){.todo .tg{grid-template-columns:minmax(0,1fr)}}
+.todo ul{list-style:none;padding:0;margin:0}
+.todo li{border-bottom:1px solid var(--line)}
+.todo label{display:flex;gap:8px;align-items:baseline;padding:6px 0;font-size:15px;cursor:pointer}
+.todo input{width:18px;height:18px;flex:none;transform:translateY(3px);accent-color:var(--l2)}
+.todo .pr{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;white-space:nowrap}
+.todo .q{color:var(--mut);font-size:13px;display:block}
+.todo input:checked+span{text-decoration:line-through;color:var(--mut)}
+</style>
+
+
 
 <style>
 .plan{background:var(--card)}
@@ -353,6 +370,10 @@ if(!RUNNER){
   <div class="meta">2棒、3棒、4棒河濱段（地圖上的綠色寬帶）</div>
   <dl><dt>站位</dt><dd>跑者側後方 2–3 m，靠右單列；一台跟一隊</dd><dt>角度</dt><dd>側面並跑拍跑姿；偶爾超前 20 m 停下，讓跑者從鏡頭前跑過（蛙跳）</dd><dt>畫面</dt><dd>跑姿側寫、河景、跑者和騎車隊友的對話</dd><dt>注意</dt><dd>用固定架，騎車時不手持操作；不擋其他騎士和跑者</dd></dl></div>`;
 }
+
+// checklist
+{const K='ekiden-todo';let s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+document.querySelectorAll('.todo input[data-k]').forEach(c=>{c.checked=!!s[c.dataset.k];c.addEventListener('change',()=>{s[c.dataset.k]=c.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}});});}
 // map drawing
 function drawMap(box, legIdx){
   const svg=box.querySelector('svg'); const W=box.clientWidth, H=box.clientHeight; if(!W||!H) return;
@@ -499,6 +520,7 @@ plan();
   .ph img{aspect-ratio:16/9}
   .links{display:none}
   .gen{break-before:page;background:none}
+  .todo{break-inside:avoid;margin-top:5mm}
   .cam{break-before:page;border:0}
   #camMap{height:150mm}
   .cg{grid-template-columns:repeat(2,minmax(0,1fr))}
