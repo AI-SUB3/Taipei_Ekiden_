@@ -200,6 +200,103 @@ ol.sp li span{font-size:14px;color:var(--mut)}
   </div>
 </div></section>
 
+<style>
+.cam{border-top:1px solid var(--line)}
+.cam .lead{max-width:60em}
+.hk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 6px}
+.hk div{background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.hk b{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.hk strong{display:block;font-size:16px;margin:2px 0 4px}
+#camMap{height:min(110vw,640px);border-radius:10px;background:var(--card);margin-top:14px}
+.ckey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:8px 0 0}
+.ckey i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
+.cc{border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:8px;padding:10px 12px;break-inside:avoid;background:var(--bg)}
+.cc h4{margin:0;font-size:16px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.cc h4 .id{font-weight:900;font-size:14px;color:#fff;border-radius:4px;padding:1px 7px}
+.cc .meta{font-size:12.5px;color:var(--mut);margin:3px 0 6px}
+.cc .meta b{color:var(--ink)}
+.cc dl{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:3px 8px;margin:0;font-size:14px;line-height:1.45}
+.cc dt{font-weight:700;color:var(--mut)}.cc dd{margin:0}
+.pri{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:10px;padding:0 7px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.tiers>div{background:var(--card);border-radius:10px;padding:10px 14px}
+.tiers h4{margin:0 0 6px;font-size:16px}
+.tiers ol{padding-left:1.3em;margin:0;font-size:14px}.tiers li{margin:3px 0}
+.shot{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.shot th,.shot td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.shot th{font-size:12.5px;color:var(--mut)}
+.shot td:first-child{white-space:nowrap;font-weight:700}
+</style>
+<section class="band cam"><div class="wrap">
+  <h2>拍攝配置（草案）</h2>
+  <p class="lead mut">參考箱根驛傳轉播的分工，改成我們用手機、自行車和幾個人就做得到的版本。箱根是「中繼所的高位機＋跟著跑者走的車和機車＋沿途定點」三層，我們對應成下面四種機位。</p>
+  <div class="hk">
+    <div><b>箱根：中繼所吊車高位</b><strong>→ 橋面俯瞰</strong>福和橋、寶橋、道南橋剛好都在交棒點或坡道正上方，從橋上往下拍就是我們的「吊車位」。</div>
+    <div><b>箱根：中繼車、機車</b><strong>→ 自行車跟拍</strong>只在 2–4棒的河濱自行車道上跟。1棒、5棒在一般道路，不邊騎邊拍。</div>
+    <div><b>箱根：沿途定點</b><strong>→ 名場面定點</strong>敦化林蔭道、折返點、溪仔口、34巷最陡段、最後上坡，各放一人。</div>
+    <div><b>箱根：各點回報通過時間</b><strong>→ 每個機位兼情報員</strong>跑者通過就在 LINE 群回報「C6 A3 08:12」（機位、隊伍棒次、時刻），終點和下一站就知道誰快到了。</div>
+  </div>
+  <div class="fig" id="camMap"><svg></svg></div>
+  <div class="ckey"><span><i style="background:#c2410c"></i>俯瞰（橋面／高位）</span><span><i style="background:#0e7490"></i>交棒區地面</span><span><i style="background:#4b5563"></i>沿途定點</span><span><i style="background:var(--l2);opacity:.35"></i>自行車跟拍範圍</span></div>
+
+  <h3 style="margin-top:22px">各機位</h3>
+  <p class="small" style="margin:0">「預計」時間取自上方交棒時間規劃表的起跑時間和配速，是先到那一隊的估計；另一隊依時間差晚到。★必要 ◎建議 ○人手夠再加。</p>
+  <div class="cg" id="cams"></div>
+
+  <h3 style="margin-top:22px">人力方案</h3>
+  <div class="tiers">
+    <div><h4>最少 4 人</h4><ol>
+      <li><b>甲</b>：C1 起點 → 搭車到福和橋，守 C4（1→2、2→3 兩次交棒）</li>
+      <li><b>乙</b>：自行車 M1，從福和橋跟 2棒、3棒，到寶橋順拍 C7，再跟 4棒河濱段</li>
+      <li><b>丙</b>：C9 政大交棒，5棒出發後騎機車先上 C10</li>
+      <li><b>丁</b>：C12 終點，提早上山試拍</li>
+    </ol></div>
+    <div><h4>建議 7 人</h4><ol>
+      <li>4 人方案全部</li>
+      <li>＋C3 福和橋上俯瞰</li>
+      <li>＋C5 折返點（兼折返裁判）</li>
+      <li>＋C8 道南橋牽引道俯瞰</li>
+    </ol></div>
+    <div><h4>完整 12 人以上</h4><ol>
+      <li>C1–C12 每個機位各一人</li>
+      <li>M1、M2 兩台自行車，各跟一隊</li>
+      <li>一位機動組開車接送定點人員（只移動，不邊開邊拍）</li>
+    </ol></div>
+  </div>
+
+  <h3 style="margin-top:22px">交棒區鏡頭順序（每個交棒點都照這個拍）</h3>
+  <table class="shot"><thead><tr><th>順序</th><th>畫面</th><th>怎麼拍</th></tr></thead><tbody>
+    <tr><td>1 等待</td><td>下一棒站在交棒區，看向來路</td><td>從側面拍臉，背景留來路方向；這是箱根最常用的情緒鏡頭</td></tr>
+    <tr><td>2 抵達</td><td>跑者從遠處出現、衝進交棒區</td><td>正面望遠，跑者愈跑愈大；高位機同時拍全景</td></tr>
+    <tr><td>3 交棒</td><td>手部交接（彩帶／接力帶／拍手）</td><td>地面機蹲低、側面 2–3 m，可開 120 fps 慢動作</td></tr>
+    <tr><td>4 出發</td><td>新跑者背影離開</td><td>不追，站著讓背影變小，3–5 秒</td></tr>
+    <tr><td>5 之後</td><td>交完棒的人喘氣、隊友圍上來</td><td>轉身拍，這段常是最好的鏡頭，別急著停錄</td></tr>
+  </tbody></table>
+
+  <div class="g2" style="margin-top:20px">
+    <div><h3>拍攝規格</h3><ul class="nt">
+      <li>一律橫拍；1080p 60 fps 或 4K 30 fps，交棒手部可另開慢動作。</li>
+      <li>所有手機時間設成自動，剪輯時靠時間對齊各機位。</li>
+      <li>每段開錄先口述「C4，A隊1棒」，或拍 2 秒機位牌，後製好找。</li>
+      <li>交棒區和終點風大，有領夾麥或防風罩就用；34巷的喘氣聲值得收。</li>
+      <li>素材統一上傳到共用雲端，一個機位一個資料夾。</li>
+    </ul></div>
+    <div><h3>預演</h3><ul class="nt">
+      <li>比賽前 15 分鐘，請一位工作人員在交棒區和終點「假跑一次」，讓各機位確認構圖、逆光和曝光。箱根的終點也會先做假衝線給攝影師試拍。</li>
+      <li>冬天上午太陽偏南、角度低，河濱交棒點面向南拍容易逆光，現場試拍後再決定站哪側。</li>
+    </ul></div>
+    <div><h3>安全與規矩</h3><ul class="nt">
+      <li>不站車道、不站路口內、不站山路盲彎內側；寧可少一個鏡頭。</li>
+      <li>自行車跟拍只在河濱自行車道，靠右單列，人多就減速或下車；一般道路腳踏車要走慢車道或靠右，不能進快車道，所以 1棒、5棒不跟騎。</li>
+      <li>騎車時用胸前或車把固定架，不手持操作手機。</li>
+      <li>不建議無人機：起點離松山機場不遠，河濱人也多。真要飛，先查民航局的無人機地圖和當天公告。</li>
+      <li>要公開的影片，路人臉部入鏡太多就模糊處理，不拍路人特寫。</li>
+    </ul></div>
+  </div>
+  <p class="small" style="margin-top:14px">參考：<a href="https://ddnavi.com/article/d1288095/a/">ダ・ヴィンチWeb：池井戸潤『俺たちの箱根駅伝』書評</a>、<a href="https://books.bunshun.jp/ud/book/num/1639177300000000000M">文藝春秋：『俺たちの箱根駅伝 下』</a>、<a href="https://www.hokkaido-np.co.jp/article/157430/2/">北海道新聞：箱根駅伝ゴール撮影</a>、<a href="https://number.bunshun.jp/premier/articles/15358">Number：箱根駅伝中継の裏側</a>、<a href="https://getnavi.jp/capa/special/245399/">CAPA：箱根駅伝の報道撮影</a>。</p>
+</div></section>
+
 <footer class="band"><div class="wrap small">路線圖：Strava 軌跡（12/6 16:44 起）＋ OpenStreetMap 河道與主要道路，自行繪製。街景連結開到 Google 地圖。實景照片取自 Wikimedia Commons（各張註明作者與授權），拍攝年份較早者現況可能不同。
 <br>景點資料參考：<a href="https://en.wikipedia.org/wiki/Dunhua_Road">Dunhua Road（Wikipedia）</a>、<a href="https://udn.com/news/story/7323/9034379">聯合報：敦化南路林蔭大道</a>、<a href="https://www.gvm.com.tw/article/84208">遠見：台北林蔭大道</a>、<a href="https://funpass.travel.taipei/product/info/wkDd">臺北自來水園區</a>、<a href="https://smiletaiwan.cw.com.tw/article/9331">寶藏巖國際藝術村</a>、<a href="https://supertaste.tvbs.com.tw/kids/361008">古亭河濱公園</a>、<a href="https://vocus.cc/article/64601a10fd89780001c84832">新店溪右岸自行車道紀錄</a>、<a href="https://vocus.cc/article/64a78208fd897800014ed19f">景美溪步道紀錄</a>、<a href="https://smiletaiwan.cw.com.tw/article/4983">景美河濱公園自行車道改善</a>、<a href="https://www.taiwannews.com.tw/zh/news/3672955">道南河濱共融遊戲場</a>、<a href="https://smiletaiwan.cw.com.tw/article/6233">道南河濱公園櫻花</a>、<a href="https://news.ltn.com.tw/news/life/paper/1735482">自由時報：景美溪與指南溪匯流口</a>、<a href="https://www.taiwan.net.tw/m1.aspx?id=2891&sNo=0001016">台灣觀光署：貓空</a>、<a href="https://health.tvbs.com.tw/strong/349203">貓空樟樹步道</a>、<a href="https://ctyeh.com/articles/13979">貓空纜車與指南宮</a>。</div></footer>
 
@@ -313,6 +410,53 @@ document.getElementById('legs').innerHTML = LEGS.map((l,i)=>{
   </div>
 </div></section>`}).join('');
 
+
+// camera plan
+const CAMS=[
+ {id:'C1',k:'f',pri:'★',n:'起點・台視',at:{leg:0,d:0},off:[-34,-26],ev:'起跑',
+  pos:'八德路台視門口，起跑線斜前方約 10 m 的人行道',ang:'斜前方 45°、腰高，兩隊並排入鏡，背景帶到台視大樓',shot:'起跑前倒數、兩隊互相擊掌 → 起跑 → 跑者通過後轉身拍背影',nt:'起跑後立刻搭車去福和橋'},
+ {id:'C2',k:'f',pri:'○',n:'敦化林蔭道',at:{leg:0,d:1800},off:[30,0],ev:'1棒通過',
+  pos:'敦化南路一段人行道、路口轉角',ang:'正面望遠（手機 2–3 倍），兩排行道樹被壓縮成綠色隧道',shot:'迎面 10 秒長鏡頭；遇紅燈就拍原地踏步、看錶的表情',nt:'只在人行道上，不進路口或分隔島'},
+ {id:'C3',k:'h',pri:'◎',n:'福和橋上・俯瞰',at:{st:'fuhe'},off:[-40,-14],ev:'1→2、2→3 交棒',legs:[0,1],
+  pos:'福和橋人行道，交棒點正上方的欄杆邊',ang:'由上往下約 60°，把交棒區、河濱步道和等待的下一棒都框進來',shot:'兩次交棒的全景；1棒過橋的身影；2棒沿河往北的遠景',nt:'手機掛繩，不探出欄杆；橋上風大'},
+ {id:'C4',k:'x',pri:'★',n:'福和橋下・交棒區',at:{st:'fuhe'},off:[-40,18],ev:'1→2、2→3 交棒',legs:[0,1],
+  pos:'交棒區前方約 5 m 的步道邊',ang:'腰高或蹲低正面迎接，交棒瞬間轉側面拍手部',shot:'照下方「交棒區鏡頭順序」；兩次交棒間隔 20 多分鐘，同一人可以連拍',nt:'不站自行車道中間'},
+ {id:'C5',k:'f',pri:'◎',n:'2棒折返點',at:{st:'turn'},off:[-32,-20],ev:'2棒折返',legs:[1],dd:2457,
+  pos:'折返標記外側 3–4 m',ang:'低角度正面，跑者朝鏡頭跑來、在眼前轉身',shot:'折返的轉身動作；時間差小的話，兩隊會在折返後交錯',nt:'兼折返裁判，記下兩隊通過時間'},
+ {id:'C6',k:'f',pri:'○',n:'溪仔口・匯流處',at:{leg:2,d:2406},off:[-34,10],ev:'3棒左轉',
+  pos:'新店溪與景美溪匯流口的轉角外側',ang:'廣角遠景，兩條河和左轉的跑者一起入鏡',shot:'跑者左轉進景美溪的那一刻',nt:'這裡最容易跑錯，拍攝者兼指路'},
+ {id:'C7',k:'x',pri:'★',n:'寶橋・交棒區',at:{st:'bao'},off:[30,22],ev:'3→4 交棒',legs:[2],
+  pos:'交棒區地面；多一人時另一人上寶橋橋面俯瞰',ang:'同 C3、C4',shot:'3→4 交棒',nt:'人手少時由自行車 M1 抵達後順拍'},
+ {id:'C8',k:'h',pri:'◎',n:'道南橋・牽引道',at:{leg:3,d:3050},off:[-30,-24],ev:'4棒上橋',
+  pos:'道南橋橋面，往下看單車牽引道的迴轉坡',ang:'斜俯拍，讓迴轉坡的弧線佔滿畫面',shot:'跑者繞上迴轉坡、出坡上橋，再轉身拍他過橋往政大',nt:'牽引道有人牽車，別在坡道上架設'},
+ {id:'C9',k:'x',pri:'★',n:'政大校門・交棒區',at:{st:'nccu'},off:[26,26],ev:'4→5 交棒',legs:[3],
+  pos:'交棒點東側（貓空方向）約 10 m 人行道',ang:'面向西，校門當背景；交棒後 5棒會迎面朝鏡頭跑來',shot:'最後一次交棒、5棒出發衝向鏡頭、隊友擊掌',nt:'校門口路口是事故熱點，不站路口內'},
+ {id:'C10',k:'f',pri:'◎',n:'34巷最陡段',at:{leg:4,d:2650},off:[-34,8],ev:'5棒爬坡',
+  pos:'34巷內最陡的 300 m，彎道外側安全處（事前場勘選點）',ang:'側面水平構圖讓坡度入鏡；或從坡上往下望遠拍低頭攻坡的臉',shot:'箱根 5區「山登り」的感覺，喘氣聲一起收',nt:'巷道窄、有車，絕不站盲彎內側'},
+ {id:'C11',k:'f',pri:'○',n:'最後上坡',at:{leg:4,d:4300},off:[-36,-6],ev:'5棒最後 600 m',
+  pos:'指南路三段 38巷附近、看得到山景的開闊處',ang:'遠景加橫搖，讓跑者在山景裡變小',shot:'衝線前的獨跑畫面',nt:'站路肩外側'},
+ {id:'C12',k:'h',pri:'★',n:'貓空站・終點',at:{st:'maokong'},off:[30,-20],ev:'終點',legs:[4],
+  pos:'終點線正前方 8–10 m 拍正面；側邊 A字梯拍高位',ang:'正面拍衝線；高位拍全隊圍上來',shot:'衝線、全隊合照、兩隊握手',nt:'賽前先「假衝線」試拍光線和構圖'},
+];
+const CK={h:'#c2410c',x:'#0e7490',f:'#4b5563'};
+const camXY=c=> c.at.st? XY(ST[c.at.st].ll) : (()=>{const seg=LT[c.at.leg];return seg.reduce((a,b)=>Math.abs(b[2]-c.at.d)<Math.abs(a[2]-c.at.d)?b:a);})();
+function camLayer(P){
+  let g='';
+  // bike coverage: legs 2,3 and riverside part of 4
+  for(const [i,cut] of [[1,1e9],[2,1e9],[3,2958]]){ const seg=LT[i].filter(p=>p[2]<=cut); g+=`<path d="M${seg.map(p=>P(p).join(',')).join('L')}" fill="none" stroke="var(--l2)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".22"/>`; }
+  for(const c of CAMS){ const [x,y]=P(camXY(c)).map(Number); const [dx,dy]=c.off; const w=c.id.length>2?34:28;
+    g+=`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}" stroke="${CK[c.k]}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3.5" fill="${CK[c.k]}"/>`;
+    g+=`<rect x="${x+dx-w/2}" y="${y+dy-11}" width="${w}" height="22" rx="5" fill="${CK[c.k]}" stroke="#fff" stroke-width="2"/><text x="${x+dx}" y="${y+dy+4.5}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fff">${c.id}</text>`; }
+  return g;
+}
+if(!RUNNER){
+  document.getElementById('cams').innerHTML=CAMS.map(c=>`<div class="cc" style="border-left-color:${CK[c.k]}"><h4><span class="id" style="background:${CK[c.k]}">${c.id}</span>${c.n}<span class="pri" style="color:${CK[c.k]}">${c.pri}</span></h4>
+  <div class="meta">${c.ev}・預計 <b id="ct-${c.id}">—</b></div>
+  <dl><dt>站位</dt><dd>${c.pos}</dd><dt>角度</dt><dd>${c.ang}</dd><dt>畫面</dt><dd>${c.shot}</dd><dt>注意</dt><dd>${c.nt}</dd></dl></div>`).join('')
+  +`<div class="cc" style="border-left-color:var(--l2)"><h4><span class="id" style="background:var(--l2)">M1·M2</span>自行車跟拍<span class="pri" style="color:var(--l2)">★◎</span></h4>
+  <div class="meta">2棒、3棒、4棒河濱段（地圖上的綠色寬帶）</div>
+  <dl><dt>站位</dt><dd>跑者側後方 2–3 m，靠右單列；一台跟一隊</dd><dt>角度</dt><dd>側面並跑拍跑姿；偶爾超前 20 m 停下，讓跑者從鏡頭前跑過（蛙跳）</dd><dt>畫面</dt><dd>跑姿側寫、河景、跑者和騎車隊友的對話</dd><dt>注意</dt><dd>用固定架，騎車時不手持操作；不擋其他騎士和跑者</dd></dl></div>`;
+}
 // map drawing
 function drawMap(box, legIdx){
   const svg=box.querySelector('svg'); const W=box.clientWidth, H=box.clientHeight; if(!W||!H) return;
@@ -359,6 +503,7 @@ function drawMap(box, legIdx){
   for(const L of labels){ const [lx,ly]=P(L.p).map(Number); const w=L.n.length*12; const dy=[0,-16,16,-30,30].find(d=>tryPlace(lx-w/2,ly+4+d,w,16)); if(dy!==undefined) lt+=`<text x="${lx}" y="${ly+4+dy}" text-anchor="middle" font-size="12" font-weight="${L.w}" fill="${L.c}" paint-order="stroke" stroke="var(--card)" stroke-width="3">${L.n}</text>`; }
   const m500=500*s; lt+=`<g transform="translate(14,${H-16})"><rect x="0" y="-4" width="${m500}" height="4" fill="var(--ink)"/><text x="${m500+6}" y="0" font-size="11" fill="var(--mut)">500 m</text></g><text x="${W-14}" y="22" text-anchor="end" font-size="12" font-weight="700" fill="var(--mut)">N ↑</text>`;
   if(legIdx<0 && LEGS.some(l=>l.plan)) lt+=`<g transform="translate(14,${H-40})"><line x1="0" x2="26" y1="-4" y2="-4" stroke="var(--mut)" stroke-width="3" stroke-dasharray="6 4"/><text x="32" y="0" font-size="11" fill="var(--mut)">預定路線（待場勘）</text></g>`;
+  if(box.id==='camMap') lt+=camLayer(P);
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=g+lt;
 }
 function drawProf(box, i){
@@ -378,8 +523,9 @@ function drawProf(box, i){
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=g;
 }
 const ov=document.getElementById('ov');
-const drawAll=()=>{ drawMap(ov,-1); for(let i=0;i<5;i++){ drawMap(document.getElementById('m'+i),i); drawProf(document.getElementById('pf'+i),i);} };
-const ro=new ResizeObserver(()=>drawAll()); ro.observe(ov); for(let i=0;i<5;i++) ro.observe(document.getElementById('m'+i));
+const cm=document.getElementById('camMap');
+const drawAll=()=>{ drawMap(ov,-1); if(cm) drawMap(cm,-1); for(let i=0;i<5;i++){ drawMap(document.getElementById('m'+i),i); drawProf(document.getElementById('pf'+i),i);} };
+const ro=new ResizeObserver(()=>drawAll()); ro.observe(ov); if(cm) ro.observe(cm); for(let i=0;i<5;i++) ro.observe(document.getElementById('m'+i));
 drawAll();
 addEventListener('beforeprint',drawAll); addEventListener('afterprint',drawAll);
 try{matchMedia('print').addEventListener('change',drawAll);}catch(e){}
@@ -390,6 +536,7 @@ document.getElementById('pcs').insertAdjacentHTML('beforeend', LEGS.map((l,i)=>`
 const pace = v => { const m=String(v).trim().match(/^(\d{1,2})[:：'](\d{1,2})$/); if(m) return +m[1]*60 + +m[2]; const f=parseFloat(v); return isFinite(f)&&f>0? f*60 : NaN; };
 const ids=['t0','hb','rl','p1','p2','p3','p4','p5'];
 try{ const sv0=JSON.parse(localStorage.getItem('ekiden-plan5')||'{}'); ids.forEach(k=>{ if(sv0[k]!=null) document.getElementById(k).value=sv0[k]; }); }catch(e){}
+const LS=[];
 function plan(){
   const v=k=>document.getElementById(k).value;
   const [hh,mm]=(v('t0')||'07:00').split(':').map(Number); let clock=hh*3600+mm*60;
@@ -400,7 +547,14 @@ function plan(){
     let t=p*LEGS[i].dist + (i===0?rl:0); if(i>0) t+=hb; cum+=t; const c=clock+cum;
     o.textContent=String(Math.floor(c/3600)%24).padStart(2,'0')+':'+String(Math.floor(c%3600/60)).padStart(2,'0');
     s.textContent=`本棒 ${fm(t)}・累計 ${fm(cum)}・抵達${ST[LEGS[i].b].n}`;
+    LS[i]=[clock+cum-t+(i>0?hb:0), p, clock+cum];
   }
+  const hm=c=>String(Math.floor(c/3600)%24).padStart(2,'0')+':'+String(Math.floor(c%3600/60)).padStart(2,'0');
+  for(const c of CAMS){ const el=document.getElementById('ct-'+c.id); if(!el) continue; let tt;
+    if(c.at.leg!=null){ const L=LS[c.at.leg]; tt=L&&L[0]+L[1]*c.at.d/1000 + (c.at.leg===0&&c.at.d>0? rl*c.at.d/(LEGS[0].dist*1000):0); }
+    else if(c.dd!=null){ const L=LS[c.legs[0]]; tt=L&&L[0]+L[1]*c.dd/1000; }
+    else if(c.at.leg==null&&c.legs){ const a=c.legs.map(k=>LS[k]&&LS[k][2]); tt=a.every(v=>v!=null)?null:undefined; if(a.every(v=>v!=null)){ el.textContent=a.map(hm).join('、'); continue; } }
+    el.textContent= tt!=null&&isFinite(tt)? hm(tt) : '—'; }
   try{ const o={}; ids.forEach(k=>o[k]=v(k)); localStorage.setItem('ekiden-plan5',JSON.stringify(o)); }catch(e){}
 }
 ids.forEach(k=>document.getElementById(k).addEventListener('input',plan));
@@ -449,6 +603,10 @@ plan();
   .ph img{aspect-ratio:16/9}
   .links{display:none}
   .gen{break-before:page;background:none}
+  .cam{break-before:page;border:0}
+  #camMap{height:150mm}
+  .cg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiers>div,.hk div{break-inside:avoid}
   a{text-decoration:none}
 }
 </style>
