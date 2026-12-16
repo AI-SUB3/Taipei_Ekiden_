@@ -38,6 +38,7 @@ input.bad{border-color:var(--bad);background:light-dark(#fdecea,#3a1414)}
 .st b.big{display:block;font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.1}
 .st span{font-size:14px}
 .lead{margin-top:12px;font-size:clamp(18px,2.6vw,24px);font-weight:900}
+.conn{margin:8px 0 0;font-size:13px;color:var(--mut)}.conn b{font-weight:700}.conn .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
 .view{background:light-dark(#fff7d6,#33290d);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 /* entry */
 .entry{background:var(--card)}
@@ -102,21 +103,15 @@ details summary{cursor:pointer;font-weight:700}
 <body>
 
 <header class="band"><div class="wrap">
-  <div id="viewbar"></div>
   <span class="ver">成績中心</span>
   <h1>我們的台北驛傳・往路速報</h1>
-  <p class="mut" style="margin:0">各點拍攝人員在 LINE 群回報通過時刻，紀錄員在這頁輸入，成績、差距和區間賞會自動算出來。</p>
+  <p class="mut" style="margin:0">各點人員在 LINE 群傳「A1」這類回報，機器人記進試算表，這頁每 5 秒自動更新，大家看到的是同一份成績。</p>
+  <p id="conn" class="conn" aria-live="polite"></p>
   <div class="status" id="status"></div>
   <div class="lead" id="lead"></div>
 </div></header>
 
-<section class="band entry"><div class="wrap">
-  <h2>輸入通過時刻</h2>
-  <p class="small mut" style="margin:0">最快的方式：把 LINE 群裡的回報直接貼進來（可一次貼多行），或照格式打 <code>A3 08:12:05</code>。在現場的人可以直接按「現在」。</p>
-  <div class="qe"><textarea id="q" rows="1" placeholder="例：C7 A3 08:12:05" autocomplete="off" aria-label="快速輸入"></textarea><button type="button" id="qgo">送出</button></div>
-  <div id="qmsg" aria-live="polite"></div>
-  <div class="scroll"><table class="grid" id="grid"></table></div>
-</div></section>
+
 
 <section class="band"><div class="wrap">
   <h2>各區成績</h2>
@@ -133,11 +128,10 @@ details summary{cursor:pointer;font-weight:700}
 <section class="band" style="background:var(--card)"><div class="wrap">
   <div class="g2">
     <div>
-      <h2>回報方式</h2>
-      <p class="small" style="margin:0 0 6px">跑者<b>抵達交棒點（手碰到下一棒）的那一刻</b>看手機時間，在 LINE 群傳一行：</p>
-      <p style="margin:6px 0;font-size:18px"><code>機位 隊伍棒次 時:分:秒</code>　例 <code>C4 A1 07:25:12</code></p>
-      <table class="proto"><thead><tr><th>誰回報</th><th>回報什麼</th><th>代碼</th></tr></thead><tbody>
-        <tr><td>C1 台視</td><td>起跑時刻</td><td><code>A0</code> <code>B0</code></td></tr>
+      <h2>怎麼回報（LINE 群）</h2>
+      <p class="small" style="margin:0 0 6px">跑者<b>手碰到下一棒的那一刻</b>，在群組傳代碼就好，機器人用 LINE 收到訊息的時間當成績。可以先打好「A1」，交棒瞬間按送出。</p>
+      <table class="proto"><thead><tr><th>誰回報</th><th>什麼時候</th><th>傳</th></tr></thead><tbody>
+        <tr><td>C1 台視</td><td>兩隊一起起跑</td><td><code>起跑</code></td></tr>
         <tr><td>C4 福和橋下</td><td>1棒抵達（交給 2棒）</td><td><code>A1</code> <code>B1</code></td></tr>
         <tr><td>C5 折返點</td><td>2棒折返（選填）</td><td><code>AT</code> <code>BT</code></td></tr>
         <tr><td>C4 福和橋下</td><td>2棒抵達（交給 3棒）</td><td><code>A2</code> <code>B2</code></td></tr>
@@ -145,22 +139,24 @@ details summary{cursor:pointer;font-weight:700}
         <tr><td>C9 政大校門</td><td>4棒抵達（交給 5棒）</td><td><code>A4</code> <code>B4</code></td></tr>
         <tr><td>C12 貓空站</td><td>5棒衝線</td><td><code>A5</code> <code>B5</code></td></tr>
       </tbody></table>
-      <p class="small mut">所有人的手機時間要設成「自動」。漏看秒數就只報到分，例 <code>A3 08:12</code>，事後再補。</p>
+      <h3>其他指令</h3>
+      <ul class="small" style="margin:0;padding-left:1.2em">
+        <li>補報或指定時間：<code>A1 07:25:12</code></li>
+        <li>改時間：<code>改 A1 07:25:30</code>　刪掉：<code>取消 A1</code></li>
+        <li>群組裡看目前成績：<code>速報</code>　看格式：<code>說明</code></li>
+      </ul>
+      <p class="small mut">同一格已經有時間時，機器人不會蓋掉，會請你用「改」。機器人沒回應，就請主辦人直接改試算表。</p>
     </div>
     <div>
       <h2>分享速報</h2>
-      <p class="small mut" style="margin:0">下面的文字可以直接貼到 LINE 群。「成績連結」會把目前的成績打包進網址，別人點開就看得到同一份成績（只能看，不能改）。</p>
-      <div class="tools"><button type="button" id="cp">複製速報文字</button><button type="button" id="cl">複製成績連結</button></div>
+      <p class="small mut" style="margin:0">這頁本身就是即時的，把網址貼到 LINE 群就好。要貼文字版，用下面這段。</p>
+      <div class="tools"><button type="button" id="cp">複製速報文字</button></div>
       <div id="cpmsg" class="small" aria-live="polite"></div>
       <textarea id="txt" readonly aria-label="速報文字"></textarea>
-      <details style="margin-top:14px" class="rwd"><summary>跑者名單、起跑設定、清除資料</summary>
-        <div class="names" id="names"></div>
-        <p class="small mut">名單改了會立刻套用到成績表和區間賞。</p>
-        <div class="tools"><button type="button" id="reset">清除所有成績</button></div>
-      </details>
+      <p class="small mut">跑者名字和成績都在主辦人的 Google 試算表裡，改那裡就會同步到這頁。</p>
     </div>
   </div>
-  <p class="small mut" style="margin-top:18px">成績存在輸入那台裝置的瀏覽器裡。比賽當天請指定一位紀錄員、用同一台手機輸入，其他人看 LINE 速報或成績連結。<a href="../">回工作人員版</a></p>
+  <p class="small mut" style="margin-top:18px"><a href="../">回工作人員版</a></p>
 </div></section>
 
 <script>
@@ -173,34 +169,26 @@ const LEGS=[
  {n:'5區',a:'政大校門',b:'貓空站',d:4.92,c:'var(--l5)',rep:'C12'}];
 const T=['A','B'];
 const PRED={A:'2:16:48',B:'2:10:27'};
-const DEF={names:{A:['Lulu','岑','Lexie','Wan','Aaron'],B:['Anna','CT','安安','岢昕','阿泰']},start:{A:null,B:null},arr:{A:[null,null,null,null,null],B:[null,null,null,null,null]},turn:{A:null,B:null},ts:0};
-const KEY='ekiden-results-v1';
+const FEED='__FEED_URL__';
+const DEF_NAMES={A:['Lulu','岑','Lexie','Wan','Aaron'],B:['Anna','CT','安安','岢昕','阿泰']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const clone=o=>JSON.parse(JSON.stringify(o));
-function sane(o){const d=clone(DEF); if(!o||typeof o!=='object') return d;
-  for(const t of T){ if(o.names&&Array.isArray(o.names[t])) d.names[t]=d.names[t].map((v,i)=>typeof o.names[t][i]==='string'&&o.names[t][i].trim()?o.names[t][i].slice(0,20):v);
-    if(o.start&&Number.isFinite(o.start[t])) d.start[t]=o.start[t];
-    if(o.turn&&Number.isFinite(o.turn[t])) d.turn[t]=o.turn[t];
-    if(o.arr&&Array.isArray(o.arr[t])) d.arr[t]=d.arr[t].map((v,i)=>Number.isFinite(o.arr[t][i])?o.arr[t][i]:null); }
-  d.ts=Number.isFinite(o.ts)?o.ts:0; return d;}
-// view mode from link
-let RO=false, S;
-const h=location.hash.match(/^#d=(.+)$/);
-if(h){ try{ S=sane(JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h[1])))))); RO=true; }catch(e){ S=null; } }
-if(!S){ try{ S=sane(JSON.parse(localStorage.getItem(KEY)||'null')); }catch(e){ S=clone(DEF); } }
-if(RO){ document.body.classList.add('ro'); document.getElementById('viewbar').innerHTML=`<div class="view">這是分享出來的成績快照（${S.ts?esc(hm(S.ts)):'—'} 更新），只能看，不能改。要看最新成績，請等 LINE 群的新連結。</div>`; }
-function save(){ if(RO) return; S.ts=nowSec(); try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+const num=v=>Number.isFinite(v)?v:null;
+function sane(o){ const d={names:{A:DEF_NAMES.A.slice(),B:DEF_NAMES.B.slice()},start:{A:null,B:null},turn:{A:null,B:null},arr:{A:[null,null,null,null,null],B:[null,null,null,null,null]},updated:''};
+  if(!o||typeof o!=='object') return d;
+  for(const t of T){ if(o.names&&Array.isArray(o.names[t])) d.names[t]=d.names[t].map((v,i)=>typeof o.names[t][i]==='string'&&o.names[t][i].trim()?o.names[t][i].trim().slice(0,20):v);
+    if(o.start) d.start[t]=num(o.start[t]); if(o.turn) d.turn[t]=num(o.turn[t]);
+    if(o.arr&&Array.isArray(o.arr[t])) d.arr[t]=d.arr[t].map((v,i)=>num(o.arr[t][i])); }
+  d.updated=typeof o.updated==='string'?o.updated.slice(0,8):''; return d; }
+let S=sane(null), lastOk=0, loaded=false, fails=0;
+const CK='ekiden-feed-cache';
+try{ const c=JSON.parse(localStorage.getItem(CK)||'null'); if(c){ S=sane(c); } }catch(e){}
 
 // time helpers (seconds of day)
 function nowSec(){const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds();}
-function parseT(s){ s=String(s).trim().replace(/：/g,':').replace(/\./g,':'); if(!s) return undefined;
-  let m=s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/)||s.match(/^(\d{2})(\d{2})(\d{2})?$/);
-  if(!m) return NaN; const H=+m[1],M=+m[2],X=m[3]?+m[3]:0; if(H>23||M>59||X>59) return NaN; return H*3600+M*60+X; }
-function hms(t){ if(t==null) return ''; return String(Math.floor(t/3600)).padStart(2,'0')+':'+String(Math.floor(t%3600/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); }
 function hm(t){ return String(Math.floor(t/3600)%24).padStart(2,'0')+':'+String(Math.floor(t%3600/60)).padStart(2,'0'); }
 function dur(s){ if(s==null||!isFinite(s)) return '—'; s=Math.round(s); const neg=s<0; s=Math.abs(s); const H=Math.floor(s/3600),M=Math.floor(s%3600/60),X=s%60; return (neg?'-':'')+(H?H+':'+String(M).padStart(2,'0'):M)+':'+String(X).padStart(2,'0'); }
 function gapTxt(s){ s=Math.round(Math.abs(s)); const M=Math.floor(s/60),X=s%60; return M?`${M} 分 ${X} 秒`:`${X} 秒`; }
-const pace=(s,d)=>{ if(s==null||s<=0) return '—'; const p=s/d; return Math.floor(p/60)+':'+String(Math.round(p%60)).padStart(2,'0').replace('60','59')+' /km'; };
+const pace=(s,d)=>{ if(s==null||s<=0) return '—'; const p=Math.round(s/d); return Math.floor(p/60)+':'+String(p%60).padStart(2,'0')+' /km'; };
 const predSec=t=>{const [a,b,c]=PRED[t].split(':').map(Number);return a*3600+b*60+c;};
 
 // derived
@@ -208,59 +196,34 @@ function legTime(t,i){ const a=S.arr[t][i]; const p=i===0?S.start[t]:S.arr[t][i-
 function cum(t,i){ const a=S.arr[t][i]; return (a!=null&&S.start[t]!=null)? a-S.start[t] : null; }
 function lastDone(t){ let k=-1; for(let i=0;i<5;i++) if(S.arr[t][i]!=null) k=i; return k; }
 
-// entry grid
-const CPS=[{k:'s',n:'起跑',sub:'台視',rep:'C1',code:'0'},{k:0,n:'1棒抵達',sub:'福和橋下',rep:'C4',code:'1'},{k:'t',n:'2棒折返',sub:'選填',rep:'C5',code:'T'},{k:1,n:'2棒抵達',sub:'福和橋下',rep:'C4',code:'2'},{k:2,n:'3棒抵達',sub:'寶橋下',rep:'C7',code:'3'},{k:3,n:'4棒抵達',sub:'政大校門',rep:'C9',code:'4'},{k:4,n:'5棒衝線',sub:'貓空站',rep:'C12',code:'5'}];
-const getV=(t,k)=>k==='s'?S.start[t]:k==='t'?S.turn[t]:S.arr[t][k];
-function setV(t,k,v){ if(k==='s'){ S.start[t]=v; const o=t==='A'?'B':'A'; if(v!=null&&S.start[o]==null) S.start[o]=v; } else if(k==='t') S.turn[t]=v; else S.arr[t][k]=v; }
-if(!RO){
-document.getElementById('grid').innerHTML=`<thead><tr><th>回報點</th><th class="rep">機位</th><th><span class="chip cA">A 隊</span></th><th><span class="chip cB">B 隊</span></th></tr></thead><tbody>`+
- CPS.map((c,r)=>`<tr><td class="cp"><b>${c.n}</b><span>${c.sub}・代碼 ${c.code}</span></td><td class="rep">${c.rep}</td>`+
- T.map(t=>`<td><div class="cell"><span class="chip c${t} mt">${t}</span><input id="i-${t}-${r}" inputmode="numeric" placeholder="時:分:秒" aria-label="${t}隊 ${c.n}"><button type="button" class="now" data-t="${t}" data-r="${r}">現在</button><button type="button" class="x" data-t="${t}" data-r="${r}" aria-label="清除">×</button></div></td>`).join('')+`</tr>`).join('')+`</tbody>`;
-document.getElementById('grid').addEventListener('change',e=>{ const m=e.target.id&&e.target.id.match(/^i-([AB])-(\d)$/); if(!m) return; const v=parseT(e.target.value); if(Number.isNaN(v)){ e.target.classList.add('bad'); return; } e.target.classList.remove('bad'); setV(m[1],CPS[+m[2]].k,v===undefined?null:v); save(); render(); });
-document.getElementById('grid').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const t=b.dataset.t,r=+b.dataset.r; setV(t,CPS[r].k,b.classList.contains('now')?nowSec():null); save(); render(); });
+// feed
+const conn=document.getElementById('conn');
+function showConn(){
+  if(!/^https:\/\//.test(FEED)){ conn.innerHTML='<span class="dot" style="background:var(--mut)"></span>尚未連上成績機器人（設定完成後這裡會顯示「已連線」）'; return; }
+  const age=lastOk?Math.round((Date.now()-lastOk)/1000):null;
+  if(lastOk&&age<30) conn.innerHTML=`<span class="dot" style="background:var(--l2)"></span><b>已連線</b>・${esc(S.updated||'')} 更新・每 5 秒自動更新`;
+  else if(lastOk) conn.innerHTML=`<span class="dot" style="background:var(--l3)"></span><b>連線不穩</b>・顯示的是 ${esc(S.updated||'')} 的成績，持續重試中`;
+  else conn.innerHTML=`<span class="dot" style="background:var(--l3)"></span>連線中…`+(S.updated?`（先顯示這台裝置上次看到的成績）`:'');
 }
-// quick entry
-function quick(text){
-  const out=[]; let ok=0;
-  for(let line of String(text).split(/\n+/)){ line=line.trim(); if(!line) continue;
-    const m=line.replace(/^C\d+\s*/i,'').match(/^([AaBb])\s*-?\s*([0-5]|[Tt]|折|起|[Ss])\s*[,，\s]\s*([\d:：.]+)\s*$/);
-    if(!m){ out.push(`看不懂：「${line}」`); continue; }
-    const t=m[1].toUpperCase(); const c=m[2].toUpperCase(); const v=parseT(m[3]);
-    if(!Number.isFinite(v)){ out.push(`時間格式不對：「${line}」`); continue; }
-    const k=(c==='0'||c==='S'||c==='起')?'s':(c==='T'||c==='折')?'t':(+c-1);
-    setV(t,k,v); ok++; out.push(`✓ ${t}隊 ${k==='s'?'起跑':k==='t'?'2棒折返':(k+1)+'棒抵達'} ${hms(v)}`);
-  }
-  if(ok){ save(); render(); }
-  return out;
+let busy=false;
+async function pull(){
+  if(busy||!/^https:\/\//.test(FEED)) return; busy=true;
+  const ac=new AbortController(); const to=setTimeout(()=>ac.abort(),10000);
+  try{ const r=await fetch(FEED+(FEED.includes('?')?'&':'?')+'t='+Date.now(),{signal:ac.signal,cache:'no-store'});
+    const j=await r.json(); if(j&&j.ok){ S=sane(j); lastOk=Date.now(); fails=0; try{localStorage.setItem(CK,JSON.stringify(S));}catch(e){} render(); } else fails++;
+  }catch(e){ fails++; }
+  finally{ clearTimeout(to); busy=false; showConn(); }
 }
-if(!RO){
-const q=document.getElementById('q'), qm=document.getElementById('qmsg');
-const go=()=>{ const r=quick(q.value); qm.textContent=r.join('　'); qm.style.color=r.some(x=>!x.startsWith('✓'))?'var(--bad)':'var(--l2)'; if(r.length&&r.every(x=>x.startsWith('✓'))) q.value=''; };
-document.getElementById('qgo').addEventListener('click',go);
-q.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); go(); } });
-q.addEventListener('paste',()=>setTimeout(()=>{ if(/\n/.test(q.value)) go(); },0));
-}
-
-// names editor
-function renderNames(){ const box=document.getElementById('names'); box.innerHTML=T.map(t=>S.names[t].map((n,i)=>`<label><span class="chip c${t}">${t}${i+1}</span><input data-t="${t}" data-i="${i}" maxlength="20" value="${esc(n)}"${RO?' disabled':''}></label>`).join('')).join('');
-  // interleave columns A|B per row
-  const inputs=[...box.children]; box.innerHTML=''; for(let i=0;i<5;i++){ box.appendChild(inputs[i]); box.appendChild(inputs[5+i]); } }
-renderNames();
-document.getElementById('names').addEventListener('change',e=>{ const t=e.target.dataset.t,i=+e.target.dataset.i; if(!t) return; const v=e.target.value.trim(); S.names[t][i]=v?v.slice(0,20):DEF.names[t][i]; save(); render(); });
-let armed=0; const rb=document.getElementById('reset');
-rb.addEventListener('click',()=>{ if(Date.now()-armed<4000){ const n=S.names; S=clone(DEF); S.names=n; save(); render(); rb.textContent='已清除'; armed=0; setTimeout(()=>rb.textContent='清除所有成績',2000);} else { armed=Date.now(); rb.textContent='再按一次確認清除'; setTimeout(()=>{ if(armed&&Date.now()-armed>=3900){ rb.textContent='清除所有成績'; } },4000);} });
-
 // render
 function render(){
   // inputs
-  if(!RO) CPS.forEach((c,r)=>T.forEach(t=>{ const el=document.getElementById(`i-${t}-${r}`); if(document.activeElement!==el){ const v=getV(t,c.k); el.value=v==null?'':hms(v); el.classList.remove('bad'); } }));
   // status
   const now=nowSec();
   document.getElementById('status').innerHTML=T.map(t=>{ const k=lastDone(t); const nm=S.names[t];
     let big,sub;
     if(S.start[t]==null){ big='尚未起跑'; sub=`1棒 ${esc(nm[0])} 準備中`; }
     else if(k===4){ big=dur(cum(t,4)); sub=`完賽・預估 ${PRED[t]}（${cum(t,4)-predSec(t)<=0?'快':'慢'} ${dur(Math.abs(cum(t,4)-predSec(t)))}）`; }
-    else { const runFrom=k<0?S.start[t]:S.arr[t][k]; const el=RO?null:now-runFrom; big=`${k+2}棒 ${esc(nm[k+1])}`; sub=`${LEGS[k+1].a} → ${LEGS[k+1].b}`+(el!=null&&el>=0&&el<4*3600?`・本區已跑 <span class="num">${dur(el)}</span>`:'')+(k>=0?`・累計 ${dur(cum(t,k))}`:''); }
+    else { const runFrom=k<0?S.start[t]:S.arr[t][k]; const el=now-runFrom; big=`${k+2}棒 ${esc(nm[k+1])}`; sub=`${LEGS[k+1].a} → ${LEGS[k+1].b}`+(el!=null&&el>=0&&el<4*3600?`・本區已跑 <span class="num">${dur(el)}</span>`:'')+(k>=0?`・累計 ${dur(cum(t,k))}`:''); }
     return `<div class="st ${t}"><span class="chip c${t}">${t} 隊</span><b class="big num">${big}</b><span>${sub}</span></div>`; }).join('');
   // lead: latest common checkpoint
   let c=-1; for(let i=0;i<5;i++) if(cum('A',i)!=null&&cum('B',i)!=null) c=i;
@@ -289,7 +252,7 @@ function render(){
   document.getElementById('aw').innerHTML=aw;
   document.getElementById('awn').textContent= n===5?'五區區間賞全部揭曉。':`兩隊該區成績都進來才會揭曉。已揭曉 ${n}／5，5區的區間賞叫「山神」。`;
   // text
-  const lines=[`【我們的台北驛傳 速報】${S.ts?hm(S.ts)+' 更新':''}`];
+  const lines=[`【我們的台北驛傳 速報】${S.updated?S.updated.slice(0,5)+' 更新':''}`];
   if(c>=0) lines.push(L.textContent);
   for(let i=0;i<5;i++){ const a=legTime('A',i),b=legTime('B',i); if(a==null&&b==null) continue;
     const pa=a==null?'—':dur(a), pb=b==null?'—':dur(b);
@@ -299,14 +262,13 @@ function render(){
   for(const t of T){ const k=lastDone(t); if(k>=0) lines.push(`${t}隊 ${k===4?'完賽':(k+1)+'棒結束'} 累計 ${dur(cum(t,k))}`); }
   document.getElementById('txt').value=lines.join('\n');
 }
-render();
-if(!RO) setInterval(()=>{ if(!document.hidden) render(); },1000);
-// copy helpers
+render(); showConn(); pull();
+setInterval(()=>{ if(!document.hidden){ pull(); render(); } else showConn(); },5000);
+setInterval(()=>{ if(!document.hidden) render(); },1000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) pull(); });
 const msg=document.getElementById('cpmsg');
-async function copy(s,label){ try{ await navigator.clipboard.writeText(s); msg.textContent=`已複製${label}`; }catch(e){ const ta=document.getElementById('txt'); ta.value=s; ta.removeAttribute('readonly'); ta.select(); try{ document.execCommand('copy'); msg.textContent=`已複製${label}`; }catch(e2){ msg.textContent='沒辦法自動複製，請長按下面的文字自己複製'; } ta.setAttribute('readonly',''); } }
+async function copy(s,label){ try{ await navigator.clipboard.writeText(s); msg.textContent=`已複製${label}`; }catch(e){ const ta=document.getElementById('txt'); ta.select(); try{ document.execCommand('copy'); msg.textContent=`已複製${label}`; }catch(e2){ msg.textContent='沒辦法自動複製，請長按下面的文字自己複製'; } } }
 document.getElementById('cp').addEventListener('click',()=>{ render(); copy(document.getElementById('txt').value,'速報文字'); });
-document.getElementById('cl').addEventListener('click',()=>{ const d=btoa(unescape(encodeURIComponent(JSON.stringify(S)))); const url='https://ai-sub3.github.io/Taipei_Ekiden_/results/#d='+encodeURIComponent(d); copy(document.getElementById('txt').value.split('\n')[0]+'\n'+url,'成績連結'); });
-addEventListener('hashchange',()=>location.reload());
 }
 </script>
 </body>
