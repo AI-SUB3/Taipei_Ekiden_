@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出場チーム一覧・選手名鑑｜我們的台北驛傳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 出場チーム一覧・選手名鑑
+   VOICE: 賽前特刊的名鑑頁：先一覽，再逐隊翻
+   COLOUR+TYPE: 沿用主站；連合A 洋紅、連合B 天藍；Noto Sans TC */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5d6470,#9aa2ae);--line:light-dark(#e4e6ea,#2a2e35);--card:light-dark(#f5f6f8,#1a1d22);--l1:#d7263d;--l2:#0f8a6e;--l3:#e89a0c;--l4:#6b3fa0;--l5:#1f5fbf;--A:#be185d;--B:#0369a1;--As:light-dark(#fce7f0,#3a1526);--Bs:light-dark(#e0f0fa,#10283a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,14px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:900;margin:0 0 8px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.15;font-weight:900;margin:0 0 6px}
+a{color:inherit}
+.mut{color:var(--mut)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums}
+.ver{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg);margin-bottom:10px}
+.kicker{font-size:15px;font-weight:700;margin:14px 0 0}
+/* team list */
+.grp{margin-top:22px;font-weight:900;font-size:17px}
+.tl{width:100%;border-collapse:collapse;margin-top:8px}
+.tl th,.tl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tl th{font-size:12.5px;color:var(--mut);font-weight:700;border-bottom:2px solid var(--ink)}
+.tl td.nm a{font-size:18px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.tl td.nm a:hover{text-decoration:underline}
+.sw{width:12px;height:28px;border-radius:3px;flex:none}
+.op{display:inline-block;font-size:13px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:1px 10px}
+/* team cards */
+.team{border-top:8px solid;margin-top:34px;padding-top:16px;scroll-margin-top:12px}
+.team.A{border-color:var(--A)}.team.B{border-color:var(--B)}
+.th{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.th h2{margin:0;font-size:clamp(24px,3.6vw,32px)}
+.th .tag{font-size:14px;font-weight:700;color:#fff;border-radius:4px;padding:1px 8px}
+.A .tag{background:var(--A)}.B .tag{background:var(--B)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0 4px}
+.facts div{border-radius:10px;padding:10px 12px}
+.A .facts div{background:var(--As)}.B .facts div{background:var(--Bs)}
+.facts b{display:block;font-size:12.5px;color:var(--mut);font-weight:700}
+.facts span{display:block;font-size:20px;font-weight:900;line-height:1.25}
+.facts small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+/* roster */
+.ros{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.ros th,.ros td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ros th{font-size:12.5px;color:var(--mut);font-weight:700}
+.ros td.ku{border-left:6px solid;white-space:nowrap;font-weight:900;padding-left:10px}
+.ros td.ku small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.ros td.rn{font-size:19px;font-weight:900}
+.ros td.rn small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+.ros td.pb{font-size:18px;font-weight:700;white-space:nowrap}
+.ros td.pb small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.tbd{color:var(--mut);font-weight:400;font-size:14px}
+.god{font-size:11.5px;font-weight:700;color:var(--l5);border:1px solid var(--l5);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:2px}
+@media(max-width:640px){.ros .rt{display:none}.ros td,.ros th{padding:9px 5px}.ros td.rn{font-size:17px}.tl .hide{display:none}}
+.note{margin-top:28px;font-size:13px;color:var(--mut)}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:10px}
+@media print{.team{break-before:page}.nav{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <span class="ver">出場チーム一覧・選手名鑑</span>
+  <h1>第1回台北駅伝出場2チーム</h1>
+  <p class="mut" style="margin:0">往路：台視 → 福和橋下 → 寶橋下 → 政大校門 → 貓空站・5 區 24.62 km</p>
+  <div class="nav"><a href="../">工作人員版</a><a href="../runner/">選手版</a><a href="../results/">成績中心</a></div>
+
+  <p class="grp">▼予選会通過 2 隊</p>
+  <table class="tl" id="tlist"><thead><tr><th>隊伍名</th><th>出場回數</th><th class="hide">前回順位</th><th>預估總時間</th></tr></thead><tbody></tbody></table>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap" id="teams"></div>
+<div class="wrap"><p class="note">5000 m 自己最佳成績待各選手提供後補上。預估總時間取自隊伍名單；區間距離為場勘實測，比名單上的距離長一些。公開參加（オープン參加）的意思同箱根駅伝的關東學生連合：成績照算，但沒有正式名次。</p></div></main>
+
+<script>
+{
+// ===== 名鑑資料：補 5000 m 最佳成績時只改這裡（格式 "18:30"） =====
+const LEGS=[
+ {n:'1區',r:'台視 → 福和橋下',d:5.64,c:'var(--l1)'},
+ {n:'2區',r:'福和橋下 → 折返 → 福和橋下',d:4.92,c:'var(--l2)'},
+ {n:'3區',r:'福和橋下 → 寶橋下',d:5.51,c:'var(--l3)'},
+ {n:'4區',r:'寶橋下 → 政大校門',d:3.63,c:'var(--l4)'},
+ {n:'5區',r:'政大校門 → 貓空站',d:4.92,c:'var(--l5)',god:true}];
+const TEAMS=[
+ {id:'A',name:'台北上班族連合A',short:'A隊',apps:'公開參加',prev:'初出場',pred:'2:16:48',
+  runners:[{name:'Lulu',pb:''},{name:'岑',pb:''},{name:'Lexie',pb:''},{name:'Wan',pb:''},{name:'Aaron',pb:''}]},
+ {id:'B',name:'台北上班族連合B',short:'B隊',apps:'公開參加',prev:'初出場',pred:'2:10:27',
+  runners:[{name:'Anna',pb:''},{name:'CT',pb:''},{name:'安安',pb:''},{name:'岢昕',pb:''},{name:'阿泰',pb:''}]}];
+// =====================================================================
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sec=s=>{const m=String(s||'').match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);return m?(+(m[1]||0))*3600+(+m[2])*60+(+m[3]):null;};
+const mmss=s=>{s=Math.round(s);const H=Math.floor(s/3600),M=Math.floor(s%3600/60),X=s%60;return (H?H+':'+String(M).padStart(2,'0'):M)+':'+String(X).padStart(2,'0');};
+const pace=s=>{const p=Math.round(s/5);return Math.floor(p/60)+':'+String(p%60).padStart(2,'0')+' /km';};
+const predDiff=()=>{const a=sec(TEAMS[0].pred),b=sec(TEAMS[1].pred);return Math.abs(a-b);};
+
+document.querySelector('#tlist tbody').innerHTML=TEAMS.map(t=>`<tr><td class="nm"><a href="#team-${t.id}"><span class="sw" style="background:var(--${t.id})"></span>${esc(t.name)}</a></td><td><span class="op">${esc(t.apps)}</span></td><td class="hide">${esc(t.prev)}</td><td class="num"><b>${esc(t.pred)}</b></td></tr>`).join('');
+
+document.getElementById('teams').innerHTML=TEAMS.map(t=>{
+  const pbs=t.runners.map(r=>sec(r.pb)).filter(v=>v!=null);
+  const avg=pbs.length===5?mmss(pbs.reduce((a,b)=>a+b,0)/5):null;
+  const best=pbs.length?Math.min(...pbs):null;
+  const ace=best!=null?t.runners.find(r=>sec(r.pb)===best):null;
+  return `<section class="team ${t.id}" id="team-${t.id}">
+  <div class="th"><span class="tag">${esc(t.short)}</span><h2>${esc(t.name)}</h2><span class="mut">（${esc(t.apps)}）</span></div>
+  <div class="facts">
+    <div><b>出場回數</b><span>${esc(t.apps)}</span><small>第1回大會</small></div>
+    <div><b>前回順位</b><span>${esc(t.prev)}</span></div>
+    <div><b>預估總時間</b><span class="num">${esc(t.pred)}</span><small>${t.id==='B'?'比連合A 快 '+mmss(predDiff()):'比連合B 慢 '+mmss(predDiff())}</small></div>
+    <div><b>5000 m 平均</b><span class="num">${avg||'<span class="tbd">待補</span>'}</span>${ace?`<small>隊內最快：${esc(ace.name)}</small>`:''}</div>
+  </div>
+  <table class="ros"><thead><tr><th>區間</th><th>選手</th><th class="rt">路線</th><th>5000 m 最佳</th></tr></thead><tbody>
+  ${t.runners.map((r,i)=>{ const L=LEGS[i]; const s=sec(r.pb);
+    return `<tr><td class="ku" style="border-left-color:${L.c}">${L.n}<small>${L.d.toFixed(2)} km</small></td>
+      <td class="rn">${esc(r.name)}${L.god?'<span class="god">山上り</span>':''}<small>${esc(t.short)} ${i+1}棒</small></td>
+      <td class="rt small">${L.r}</td>
+      <td class="pb num">${s!=null?mmss(s)+`<small>${pace(s)}</small>`:'<span class="tbd">待補</span>'}</td></tr>`;}).join('')}
+  </tbody></table></section>`;}).join('');
+}
+</script>
+</body>
+</html>
