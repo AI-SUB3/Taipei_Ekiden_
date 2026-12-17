@@ -61,6 +61,18 @@ a{color:inherit}
 .note{margin-top:28px;font-size:13px;color:var(--mut)}
 .nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:10px}
 @media print{.nav{display:none}}
+
+/* 選手名鑑（比照報知的名鑑表） */
+.mk{max-width:660px;margin:6px 0 0;background:#141414;color:#f2f2f2;padding:14px 12px 18px;border-top:1px solid #6b6b6b}
+.mk-h{font-size:24px;font-weight:900;margin:2px 0 26px;color:#fff}
+.mk-bar{color:#fff;font-weight:700;font-size:15px;padding:12px 8px;margin-bottom:22px}
+.mk-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.35}
+.mk-t th,.mk-t td{border:1px solid #5f5f5f;padding:5px 5px}
+.mk-t th{background:#b8ad1f;color:#fff;font-weight:700;text-align:center;padding:9px 4px;font-size:14.5px;line-height:1.3}
+.mk-t td{background:#141414;color:#f2f2f2}
+.mk-n{color:#b9b23c;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:480px){.mk{padding:12px 6px}.mk-t{font-size:13px}.mk-t th{font-size:12px;padding:7px 2px}.mk-t td{padding:5px 3px}.mk-n{white-space:normal}}
+@media print{.mk,.mk-t td{background:#fff;color:#000}.mk-h{color:#000}.mk-n{color:#6b6400}}
 </style>
 </head>
 <body>
@@ -118,26 +130,19 @@ const pick=TEAMS.find(t=>t.id===String(sel||'').toUpperCase());
 if(pick){ document.getElementById('listv').hidden=true; document.title=pick.name+'｜選手名鑑｜我們的台北驛傳';
   const o=TEAMS.find(t=>t!==pick);
   document.querySelector('.nav').insertAdjacentHTML('afterbegin',`<a href="./">← 出場チーム一覧</a><a href="?team=${o.id}">${esc(o.name)}</a>`); }
-document.getElementById('teams').innerHTML=(pick?[pick]:[]).map(t=>{
-  const pbs=t.runners.map(r=>sec(r.pb)).filter(v=>v!=null);
-  const avg=pbs.length===5?mmss(pbs.reduce((a,b)=>a+b,0)/5):null;
-  const best=pbs.length?Math.min(...pbs):null;
-  const ace=best!=null?t.runners.filter(r=>sec(r.pb)===best).map(r=>r.full||r.name).join('、'):null;
-  return `<section class="team ${t.id}" id="team-${t.id}">
-  <div class="th"><span class="tag">${esc(t.short)}</span><h2>${esc(t.name)}</h2><span class="mut">（${esc(t.apps)}）</span></div>
-  <div class="facts">
-    <div><b>出場回數</b><span>${esc(t.apps)}</span><small>第1回大會</small></div>
-    <div><b>前回順位</b><span>${esc(t.prev)}</span></div>
-    <div><b>5000 m 平均</b><span class="num">${avg||'<span class="tbd">待補</span>'}</span>${ace?`<small>隊內最快：${esc(ace)}</small>`:''}</div>
-  </div>
-  <table class="ros"><thead><tr><th>區間</th><th>氏名</th><th>資歷</th><th>出身</th><th>5000 m 最佳</th></tr></thead><tbody>
-  ${t.runners.map((r,i)=>{ const L=LEGS[i]; const s=sec(r.pb);
-    return `<tr><td class="ku" style="border-left-color:${L.c}">${L.n}<small>${L.d.toFixed(2)} km</small></td>
-      <td class="rn">${r.full?esc(r.full):esc(r.name)}${L.god?'<span class="god">山上り</span>':''}<small>${r.full?esc(r.name)+'・':'本名待補・'}${esc(t.short)} ${i+1}棒</small><small class="rt">${L.r}</small></td>
-      <td class="yr">${r.yrs?esc(r.yrs):'<span class="tbd">—</span>'}</td>
-      <td class="fr">${r.from?esc(r.from):'<span class="tbd">待補</span>'}</td>
-      <td class="pb num">${s!=null?mmss(s)+`<small>${pace(s)}</small>`:'<span class="tbd">待補</span>'}</td></tr>`;}).join('')}
-  </tbody></table></section>`;}).join('');
+const jtime=s=>{s=Math.round(s);return Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒';};
+const jname=r=>r.full?esc(r.full).replace(/ /g,'　'):esc(r.name);
+document.getElementById('teams').innerHTML=(pick?[pick]:[]).map(t=>`<section class="mk" id="team-${t.id}">
+  <h2 class="mk-h">選手名鑑</h2>
+  <div class="mk-bar" style="background:var(--${t.id})">${esc(t.name)}　第1回${esc(t.apps)}　前回${esc(t.prev)}</div>
+  <table class="mk-t">
+    <colgroup><col style="width:9%"><col style="width:28%"><col style="width:9%"><col style="width:19%"><col style="width:35%"></colgroup>
+    <thead><tr><th>區間</th><th>選手</th><th>資歷</th><th>出身</th><th>5000公尺記錄<br>★は5K配速換算</th></tr></thead>
+    <tbody>${t.runners.map((r,i)=>{ const s=sec(r.pb);
+      return `<tr><td>${i+1}區</td><td><span class="mk-n">${jname(r)}</span>${r.full?'':''}</td><td>${r.yrs?esc(r.yrs):''}</td><td>${r.from?esc(r.from):''}</td><td>${s!=null?jtime(s)+'★':''}</td></tr>`;}).join('')}
+    </tbody>
+  </table>
+</section>`).join('');
 }
 </script>
 </body>
