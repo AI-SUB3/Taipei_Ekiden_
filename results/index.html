@@ -10,8 +10,8 @@
 /* 我們的台北驛傳・成績中心
    VOICE: 轉播中心的速報板：一眼看出誰領先、差多少
    IDEA: 箱根的「中繼所回報 → 中心輸入」；區間賞到成績齊了才揭曉，5區叫「山神」
-   COLOUR+TYPE: 沿用主站：白底墨字，五棒五色；A隊洋紅、B隊天藍。Noto Sans TC */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5d6470,#9aa2ae);--line:light-dark(#e4e6ea,#2a2e35);--card:light-dark(#f5f6f8,#1a1d22);--l1:#d7263d;--l2:#0f8a6e;--l3:#e89a0c;--l4:#6b3fa0;--l5:#1f5fbf;--A:#be185d;--B:#0369a1;--As:light-dark(#fce7f0,#3a1526);--Bs:light-dark(#e0f0fa,#10283a);--gold:#b8860b;--bad:#c62828}
+   COLOUR+TYPE: 沿用主站：白底墨字，五棒五色；A隊青學綠（Fresh Green）、B隊早稻田臙脂。Noto Sans TC */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5d6470,#9aa2ae);--line:light-dark(#e4e6ea,#2a2e35);--card:light-dark(#f5f6f8,#1a1d22);--l1:#d7263d;--l2:#0f8a6e;--l3:#e89a0c;--l4:#6b3fa0;--l5:#1f5fbf;--A:#2e9e44;--B:#8c1d2c;--At:light-dark(#23803a,#5cc96b);--Bt:light-dark(#8c1d2c,#e06b7c);--As:light-dark(#e4f4e2,#14301a);--Bs:light-dark(#f6e4e7,#3a1219);--gold:#b8860b;--bad:#c62828}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3.5vw,44px) max(4vw,14px)}
@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--l2);outline-off
 input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 input.bad{border-color:var(--bad);background:light-dark(#fdecea,#3a1414)}
 .ver{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg);margin-bottom:10px}
-.tA{color:var(--A)}.tB{color:var(--B)}
+.tA{color:var(--At)}.tB{color:var(--Bt)}
 .chip{display:inline-block;color:#fff;font-weight:900;border-radius:4px;padding:0 7px;font-size:14px;line-height:1.6}
 .cA{background:var(--A)}.cB{background:var(--B)}
 /* status */
