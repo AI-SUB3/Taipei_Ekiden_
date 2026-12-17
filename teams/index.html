@@ -31,7 +31,7 @@ a{color:inherit}
 .sw{width:12px;height:28px;border-radius:3px;flex:none}
 .op{display:inline-block;font-size:13px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:1px 10px}
 /* team cards */
-.team{border-top:8px solid;margin-top:34px;padding-top:16px;scroll-margin-top:12px}
+.team{border-top:8px solid;margin-top:8px;padding-top:16px;scroll-margin-top:12px}
 .team.A{border-color:var(--A)}.team.B{border-color:var(--B)}
 .th{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
 .th h2{margin:0;font-size:clamp(24px,3.6vw,32px)}
@@ -54,11 +54,13 @@ a{color:inherit}
 .ros td.pb{font-size:18px;font-weight:700;white-space:nowrap}
 .ros td.pb small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
 .tbd{color:var(--mut);font-weight:400;font-size:14px}
-.god{font-size:11.5px;font-weight:700;color:var(--l5);border:1px solid var(--l5);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:2px}
-@media(max-width:640px){.ros .rt{display:none}.ros td,.ros th{padding:9px 5px}.ros td.rn{font-size:17px}.tl .hide{display:none}}
+.ros td.yr,.ros td.fr{font-size:15px;white-space:nowrap}
+.ros td.rn small.rt{margin-top:2px}
+.god{display:inline-block;white-space:nowrap;font-size:11.5px;font-weight:700;color:var(--l5);border:1px solid var(--l5);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:2px}
+@media(max-width:640px){.ros .rt,.ros td.rn small.rt{display:none}.ros th{white-space:nowrap}.ros td.fr{white-space:normal;min-width:4.6em}.ros td.pb{font-size:16px}.ros td,.ros th{padding:9px 5px}.ros td.rn{font-size:17px}.tl .hide{display:none}}
 .note{margin-top:28px;font-size:13px;color:var(--mut)}
 .nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:10px}
-@media print{.team{break-before:page}.nav{display:none}}
+@media print{.nav{display:none}}
 </style>
 </head>
 <body>
@@ -68,8 +70,11 @@ a{color:inherit}
   <p class="mut" style="margin:0">往路：台視 → 福和橋下 → 寶橋下 → 政大校門 → 貓空站・5 區 24.62 km</p>
   <div class="nav"><a href="../">工作人員版</a><a href="../runner/">選手版</a><a href="../results/">成績中心</a></div>
 
+  <div id="listv">
   <p class="grp">▼予選会通過 2 隊</p>
   <table class="tl" id="tlist"><thead><tr><th>隊伍名</th><th>出場回數</th><th class="hide">前回順位</th><th>預估總時間</th></tr></thead><tbody></tbody></table>
+  <p class="small mut" style="margin-top:10px">點隊名看該隊的各區選手名鑑。</p>
+  </div>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap" id="teams"></div>
@@ -77,7 +82,7 @@ a{color:inherit}
 
 <script>
 {
-// ===== 名鑑資料：補 5000 m 最佳成績時只改這裡（格式 "18:30"） =====
+// ===== 名鑑資料：只改這裡。full＝姓 名（中間空一格）、yrs＝資歷、from＝出身（公司或出生地）、pb＝5000 m 最佳（"18:30"） =====
 const LEGS=[
  {n:'1區',r:'台視 → 福和橋下',d:5.64,c:'var(--l1)'},
  {n:'2區',r:'福和橋下 → 折返 → 福和橋下',d:4.92,c:'var(--l2)'},
@@ -86,9 +91,19 @@ const LEGS=[
  {n:'5區',r:'政大校門 → 貓空站',d:4.92,c:'var(--l5)',god:true}];
 const TEAMS=[
  {id:'A',name:'台北上班族連合A',short:'A隊',apps:'公開參加',prev:'初出場',pred:'2:16:48',
-  runners:[{name:'Lulu',pb:''},{name:'岑',pb:''},{name:'Lexie',pb:''},{name:'Wan',pb:''},{name:'Aaron',pb:''}]},
+  runners:[
+   {name:'Lulu', full:'簡 妤如',yrs:'1年',from:'',pb:''},
+   {name:'岑',   full:'',      yrs:'1年',from:'',pb:''},
+   {name:'Lexie',full:'張 宜臻',yrs:'1年',from:'',pb:''},
+   {name:'Wan',  full:'',      yrs:'1年',from:'',pb:''},
+   {name:'Aaron',full:'劉 恩龍',yrs:'1年',from:'台中縣',pb:''}]},
  {id:'B',name:'台北上班族連合B',short:'B隊',apps:'公開參加',prev:'初出場',pred:'2:10:27',
-  runners:[{name:'Anna',pb:''},{name:'CT',pb:''},{name:'安安',pb:''},{name:'岢昕',pb:''},{name:'阿泰',pb:''}]}];
+  runners:[
+   {name:'Anna', full:'',      yrs:'1年',from:'桃園中壢',pb:''},
+   {name:'CT',   full:'',      yrs:'1年',from:'',pb:''},
+   {name:'安安', full:'林 傳傑',yrs:'1年',from:'',pb:''},
+   {name:'岢昕', full:'',      yrs:'1年',from:'',pb:''},
+   {name:'阿泰', full:'',      yrs:'1年',from:'',pb:''}]}];
 // =====================================================================
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sec=s=>{const m=String(s||'').match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);return m?(+(m[1]||0))*3600+(+m[2])*60+(+m[3]):null;};
@@ -96,9 +111,14 @@ const mmss=s=>{s=Math.round(s);const H=Math.floor(s/3600),M=Math.floor(s%3600/60
 const pace=s=>{const p=Math.round(s/5);return Math.floor(p/60)+':'+String(p%60).padStart(2,'0')+' /km';};
 const predDiff=()=>{const a=sec(TEAMS[0].pred),b=sec(TEAMS[1].pred);return Math.abs(a-b);};
 
-document.querySelector('#tlist tbody').innerHTML=TEAMS.map(t=>`<tr><td class="nm"><a href="#team-${t.id}"><span class="sw" style="background:var(--${t.id})"></span>${esc(t.name)}</a></td><td><span class="op">${esc(t.apps)}</span></td><td class="hide">${esc(t.prev)}</td><td class="num"><b>${esc(t.pred)}</b></td></tr>`).join('');
+document.querySelector('#tlist tbody').innerHTML=TEAMS.map(t=>`<tr><td class="nm"><a href="?team=${t.id}"><span class="sw" style="background:var(--${t.id})"></span>${esc(t.name)}</a></td><td><span class="op">${esc(t.apps)}</span></td><td class="hide">${esc(t.prev)}</td><td class="num"><b>${esc(t.pred)}</b></td></tr>`).join('');
 
-document.getElementById('teams').innerHTML=TEAMS.map(t=>{
+const sel=new URLSearchParams(location.search).get('team');
+const pick=TEAMS.find(t=>t.id===String(sel||'').toUpperCase());
+if(pick){ document.getElementById('listv').hidden=true; document.title=pick.name+'｜選手名鑑｜我們的台北驛傳';
+  const o=TEAMS.find(t=>t!==pick);
+  document.querySelector('.nav').insertAdjacentHTML('afterbegin',`<a href="./">← 出場チーム一覧</a><a href="?team=${o.id}">${esc(o.name)}</a>`); }
+document.getElementById('teams').innerHTML=(pick?[pick]:[]).map(t=>{
   const pbs=t.runners.map(r=>sec(r.pb)).filter(v=>v!=null);
   const avg=pbs.length===5?mmss(pbs.reduce((a,b)=>a+b,0)/5):null;
   const best=pbs.length?Math.min(...pbs):null;
@@ -111,11 +131,12 @@ document.getElementById('teams').innerHTML=TEAMS.map(t=>{
     <div><b>預估總時間</b><span class="num">${esc(t.pred)}</span><small>${t.id==='B'?'比連合A 快 '+mmss(predDiff()):'比連合B 慢 '+mmss(predDiff())}</small></div>
     <div><b>5000 m 平均</b><span class="num">${avg||'<span class="tbd">待補</span>'}</span>${ace?`<small>隊內最快：${esc(ace.name)}</small>`:''}</div>
   </div>
-  <table class="ros"><thead><tr><th>區間</th><th>選手</th><th class="rt">路線</th><th>5000 m 最佳</th></tr></thead><tbody>
+  <table class="ros"><thead><tr><th>區間</th><th>氏名</th><th>資歷</th><th>出身</th><th>5000 m 最佳</th></tr></thead><tbody>
   ${t.runners.map((r,i)=>{ const L=LEGS[i]; const s=sec(r.pb);
     return `<tr><td class="ku" style="border-left-color:${L.c}">${L.n}<small>${L.d.toFixed(2)} km</small></td>
-      <td class="rn">${esc(r.name)}${L.god?'<span class="god">山上り</span>':''}<small>${esc(t.short)} ${i+1}棒</small></td>
-      <td class="rt small">${L.r}</td>
+      <td class="rn">${r.full?esc(r.full):esc(r.name)}${L.god?'<span class="god">山上り</span>':''}<small>${r.full?esc(r.name)+'・':'本名待補・'}${esc(t.short)} ${i+1}棒</small><small class="rt">${L.r}</small></td>
+      <td class="yr">${r.yrs?esc(r.yrs):'<span class="tbd">—</span>'}</td>
+      <td class="fr">${r.from?esc(r.from):'<span class="tbd">待補</span>'}</td>
       <td class="pb num">${s!=null?mmss(s)+`<small>${pace(s)}</small>`:'<span class="tbd">待補</span>'}</td></tr>`;}).join('')}
   </tbody></table></section>`;}).join('');
 }
