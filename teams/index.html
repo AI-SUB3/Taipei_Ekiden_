@@ -78,7 +78,7 @@ a{color:inherit}
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap" id="teams"></div>
-<div class="wrap"><p class="note">5000 m 自己最佳成績待各選手提供後補上。區間距離為場勘實測。公開參加（オープン參加）的意思同箱根駅伝的關東學生連合：成績照算，但沒有正式名次。</p></div></main>
+<div class="wrap"><p class="note">5000 m 成績由各選手的 5K 配速換算（配速 × 5）。區間距離為場勘實測。公開參加（オープン參加）的意思同箱根駅伝的關東學生連合：成績照算，但沒有正式名次。</p></div></main>
 
 <script>
 {
@@ -92,18 +92,18 @@ const LEGS=[
 const TEAMS=[
  {id:'A',name:'台北上班族連合A',short:'A隊',apps:'公開參加',prev:'初出場',pred:'2:16:48',
   runners:[
-   {name:'Lulu', full:'簡 妤如',yrs:'1年',from:'',pb:''},
-   {name:'岑',   full:'',      yrs:'1年',from:'',pb:''},
-   {name:'Lexie',full:'張 宜臻',yrs:'1年',from:'',pb:''},
-   {name:'Wan',  full:'',      yrs:'1年',from:'',pb:''},
-   {name:'Aaron',full:'劉 恩龍',yrs:'1年',from:'台中縣',pb:''}]},
+   {name:'Lulu', full:'簡 妤如',yrs:'1年',from:'',pb:'29:50'},
+   {name:'岑',   full:'',      yrs:'1年',from:'',pb:'26:15'},
+   {name:'Lexie',full:'張 宜臻',yrs:'1年',from:'',pb:'35:00'},
+   {name:'Wan',  full:'',      yrs:'1年',from:'',pb:'34:05'},
+   {name:'Aaron',full:'劉 恩龍',yrs:'1年',from:'台中縣',pb:'19:10'}]},
  {id:'B',name:'台北上班族連合B',short:'B隊',apps:'公開參加',prev:'初出場',pred:'2:10:27',
   runners:[
-   {name:'Anna', full:'',      yrs:'1年',from:'桃園中壢',pb:''},
-   {name:'CT',   full:'',      yrs:'1年',from:'',pb:''},
-   {name:'安安', full:'林 傳傑',yrs:'1年',from:'',pb:''},
-   {name:'岢昕', full:'',      yrs:'1年',from:'',pb:''},
-   {name:'阿泰', full:'',      yrs:'1年',from:'',pb:''}]}];
+   {name:'Anna', full:'',      yrs:'1年',from:'桃園中壢',pb:'30:35'},
+   {name:'CT（Christina）',full:'',yrs:'1年',from:'',pb:'31:25'},
+   {name:'安安', full:'林 傳傑',yrs:'1年',from:'',pb:'22:30'},
+   {name:'岢昕', full:'',      yrs:'1年',from:'',pb:'29:40'},
+   {name:'阿泰', full:'',      yrs:'1年',from:'',pb:'22:30'}]}];
 // =====================================================================
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sec=s=>{const m=String(s||'').match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);return m?(+(m[1]||0))*3600+(+m[2])*60+(+m[3]):null;};
@@ -122,13 +122,13 @@ document.getElementById('teams').innerHTML=(pick?[pick]:[]).map(t=>{
   const pbs=t.runners.map(r=>sec(r.pb)).filter(v=>v!=null);
   const avg=pbs.length===5?mmss(pbs.reduce((a,b)=>a+b,0)/5):null;
   const best=pbs.length?Math.min(...pbs):null;
-  const ace=best!=null?t.runners.find(r=>sec(r.pb)===best):null;
+  const ace=best!=null?t.runners.filter(r=>sec(r.pb)===best).map(r=>r.full||r.name).join('、'):null;
   return `<section class="team ${t.id}" id="team-${t.id}">
   <div class="th"><span class="tag">${esc(t.short)}</span><h2>${esc(t.name)}</h2><span class="mut">（${esc(t.apps)}）</span></div>
   <div class="facts">
     <div><b>出場回數</b><span>${esc(t.apps)}</span><small>第1回大會</small></div>
     <div><b>前回順位</b><span>${esc(t.prev)}</span></div>
-    <div><b>5000 m 平均</b><span class="num">${avg||'<span class="tbd">待補</span>'}</span>${ace?`<small>隊內最快：${esc(ace.name)}</small>`:''}</div>
+    <div><b>5000 m 平均</b><span class="num">${avg||'<span class="tbd">待補</span>'}</span>${ace?`<small>隊內最快：${esc(ace)}</small>`:''}</div>
   </div>
   <table class="ros"><thead><tr><th>區間</th><th>氏名</th><th>資歷</th><th>出身</th><th>5000 m 最佳</th></tr></thead><tbody>
   ${t.runners.map((r,i)=>{ const L=LEGS[i]; const s=sec(r.pb);
