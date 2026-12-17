@@ -37,7 +37,7 @@ a{color:inherit}
 .th h2{margin:0;font-size:clamp(24px,3.6vw,32px)}
 .th .tag{font-size:14px;font-weight:700;color:#fff;border-radius:4px;padding:1px 8px}
 .A .tag{background:var(--A)}.B .tag{background:var(--B)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0 4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
 .facts div{border-radius:10px;padding:10px 12px}
 .A .facts div{background:var(--As)}.B .facts div{background:var(--Bs)}
 .facts b{display:block;font-size:12.5px;color:var(--mut);font-weight:700}
@@ -72,13 +72,13 @@ a{color:inherit}
 
   <div id="listv">
   <p class="grp">▼予選会通過 2 隊</p>
-  <table class="tl" id="tlist"><thead><tr><th>隊伍名</th><th>出場回數</th><th class="hide">前回順位</th><th>預估總時間</th></tr></thead><tbody></tbody></table>
+  <table class="tl" id="tlist"><thead><tr><th>隊伍名</th><th>出場回數</th><th class="hide">前回順位</th></tr></thead><tbody></tbody></table>
   <p class="small mut" style="margin-top:10px">點隊名看該隊的各區選手名鑑。</p>
   </div>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap" id="teams"></div>
-<div class="wrap"><p class="note">5000 m 自己最佳成績待各選手提供後補上。預估總時間取自隊伍名單；區間距離為場勘實測，比名單上的距離長一些。公開參加（オープン參加）的意思同箱根駅伝的關東學生連合：成績照算，但沒有正式名次。</p></div></main>
+<div class="wrap"><p class="note">5000 m 自己最佳成績待各選手提供後補上。區間距離為場勘實測。公開參加（オープン參加）的意思同箱根駅伝的關東學生連合：成績照算，但沒有正式名次。</p></div></main>
 
 <script>
 {
@@ -111,7 +111,7 @@ const mmss=s=>{s=Math.round(s);const H=Math.floor(s/3600),M=Math.floor(s%3600/60
 const pace=s=>{const p=Math.round(s/5);return Math.floor(p/60)+':'+String(p%60).padStart(2,'0')+' /km';};
 const predDiff=()=>{const a=sec(TEAMS[0].pred),b=sec(TEAMS[1].pred);return Math.abs(a-b);};
 
-document.querySelector('#tlist tbody').innerHTML=TEAMS.map(t=>`<tr><td class="nm"><a href="?team=${t.id}"><span class="sw" style="background:var(--${t.id})"></span>${esc(t.name)}</a></td><td><span class="op">${esc(t.apps)}</span></td><td class="hide">${esc(t.prev)}</td><td class="num"><b>${esc(t.pred)}</b></td></tr>`).join('');
+document.querySelector('#tlist tbody').innerHTML=TEAMS.map(t=>`<tr><td class="nm"><a href="?team=${t.id}"><span class="sw" style="background:var(--${t.id})"></span>${esc(t.name)}</a></td><td><span class="op">${esc(t.apps)}</span></td><td class="hide">${esc(t.prev)}</td></tr>`).join('');
 
 const sel=new URLSearchParams(location.search).get('team');
 const pick=TEAMS.find(t=>t.id===String(sel||'').toUpperCase());
@@ -128,7 +128,6 @@ document.getElementById('teams').innerHTML=(pick?[pick]:[]).map(t=>{
   <div class="facts">
     <div><b>出場回數</b><span>${esc(t.apps)}</span><small>第1回大會</small></div>
     <div><b>前回順位</b><span>${esc(t.prev)}</span></div>
-    <div><b>預估總時間</b><span class="num">${esc(t.pred)}</span><small>${t.id==='B'?'比連合A 快 '+mmss(predDiff()):'比連合B 慢 '+mmss(predDiff())}</small></div>
     <div><b>5000 m 平均</b><span class="num">${avg||'<span class="tbd">待補</span>'}</span>${ace?`<small>隊內最快：${esc(ace.name)}</small>`:''}</div>
   </div>
   <table class="ros"><thead><tr><th>區間</th><th>氏名</th><th>資歷</th><th>出身</th><th>5000 m 最佳</th></tr></thead><tbody>
