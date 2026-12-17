@@ -72,6 +72,20 @@ a{color:inherit}
 .todo .pr{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;white-space:nowrap}
 .todo .q{color:var(--mut);font-size:13px;display:block}
 .todo input:checked+span{text-decoration:line-through;color:var(--mut)}
+.todo .chipst{flex:none;width:auto;display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap;align-self:center}
+.todo .pr+.chipst,.todo .chipst+.pr{margin-left:6px}
+.todo label .chipst{margin-left:auto}
+.todo .s-ok{background:light-dark(#dcf3ea,#123b2f);color:var(--l2)}
+.todo .s-no{background:light-dark(#fdebd3,#3d2a0c);color:light-dark(#a15c00,#f0b04a)}
+.todo .s-q{background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.todo h2+h3{margin-top:6px}
+.coat dl{margin:6px 0 0}
+.coat dt{font-weight:900;font-size:15px;margin-top:8px}
+.coat dt .q{display:inline;margin-left:8px;font-weight:400}
+.coat dd{margin:0}
+.coat li{padding:5px 0;font-size:14.5px;line-height:1.5}
+.coat li .chipst{display:inline-block;margin-left:4px}
+
 </style>
 
 
@@ -523,7 +537,7 @@ plan();
   .gen{break-before:page;background:none}
   .todo{break-inside:avoid;margin-top:4mm;padding:2.5mm 4mm}
   .todo h2{font-size:14pt}.todo h3{margin:2mm 0 0}
-  .todo label{padding:1.2mm 0;font-size:10.5pt}.todo .q{font-size:9pt}.todo .tdue{margin:1mm 0 0}
+  .todo label{padding:1.2mm 0;font-size:10.5pt}.coat li{padding:1mm 0;font-size:10pt}.todo .q{font-size:9pt}.todo .tdue{margin:1mm 0 0}
   .cam{break-before:page;border:0}
   #camMap{height:150mm}
   .cg{grid-template-columns:repeat(2,minmax(0,1fr))}

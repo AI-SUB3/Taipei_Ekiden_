@@ -67,6 +67,14 @@ a{color:inherit}
     </div>
     <div class="todo">
       <h2>準備清單</h2>
+      <h3>大會物資</h3><ul>
+        <li><label><input type="checkbox" data-k="kit1"><span>號碼布 10 張<span class="q">預計蝦皮下單</span></span><span class="chipst s-no">還沒送印</span><span class="pr">$480</span></label></li>
+        <li><label><input type="checkbox" data-k="kit2"><span>接力帶 2 條</span><span class="chipst s-ok">已送印</span></label></li>
+        <li><label><input type="checkbox" data-k="kit3"><span>大會橫幅布條 1 條</span><span class="chipst s-ok">已送印</span></label></li>
+        <li><label><input type="checkbox" data-k="kit4"><span>別針 4 個一組，共 10 組</span></label></li>
+        <li><label><input type="checkbox" data-k="kit5"><span>選手證<span class="q">還沒製作</span></span><span class="chipst s-q">待確認要不要</span></label></li>
+        <li><label><input type="checkbox" data-k="kit6"><span>保暖大外套<span class="q">跑完的人怎麼保暖、外套放誰那裡，見下方「外套接駁」</span></span><span class="chipst s-q">待確認</span></label></li>
+      </ul>
       <div class="tg">
         <div><h3>待採買</h3><ul>
           <li><label><input type="checkbox" data-k="buy1"><span>塑膠摺疊高腳梯<span class="q">終點／交棒區高位拍攝用（C12）</span></span><span class="pr">$300</span></label></li>
@@ -78,6 +86,24 @@ a{color:inherit}
           <li><label><input type="checkbox" data-k="bring2"><span>藍牙喇叭？<span class="q">待確認</span></span></label></li>
         </ul></div>
       </div>
+    </div>
+    <div class="todo coat">
+      <h2>外套接駁（中繼所）</h2>
+      <dl>
+        <dt>福和橋<span class="q">阿岑的車停這裡</span></dt>
+        <dd><ul>
+          <li>兩隊第 1～3 棒的外套放阿岑車上</li>
+          <li>第 1 棒（Lulu、Anna）跑回來：拿外套穿，還是直接騎 YouBike 跟第 2 棒 <span class="chipst s-q">待確認</span></li>
+          <li>第 2 棒跑回來：阿岑直接上車；CT 怎麼走 <span class="chipst s-q">待確認</span></li>
+          <li>第 3 棒出發前，把外套交給騎 YouBike 的人</li>
+        </ul></dd>
+        <dt>寶橋</dt>
+        <dd><ul><li>第 3 棒（Lexie、安安）交棒後，騎 YouBike 的人幫他們披上外套</li></ul></dd>
+        <dt>政大校門</dt>
+        <dd><ul><li>第 4 棒（Wan、岢昕）交棒後，騎 YouBike 的人幫他們披上外套</li></ul></dd>
+        <dt>貓空站（終點）</dt>
+        <dd><ul><li>第 5 棒（Aaron、阿泰）的外套誰帶上山 <span class="chipst s-q">待確認</span></li></ul></dd>
+      </dl>
     </div><!--/TODO-->
   </div>
   <div class="fig" id="ov"><svg></svg></div>
@@ -96,6 +122,20 @@ a{color:inherit}
 .todo .pr{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;white-space:nowrap}
 .todo .q{color:var(--mut);font-size:13px;display:block}
 .todo input:checked+span{text-decoration:line-through;color:var(--mut)}
+.todo .chipst{flex:none;width:auto;display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap;align-self:center}
+.todo .pr+.chipst,.todo .chipst+.pr{margin-left:6px}
+.todo label .chipst{margin-left:auto}
+.todo .s-ok{background:light-dark(#dcf3ea,#123b2f);color:var(--l2)}
+.todo .s-no{background:light-dark(#fdebd3,#3d2a0c);color:light-dark(#a15c00,#f0b04a)}
+.todo .s-q{background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.todo h2+h3{margin-top:6px}
+.coat dl{margin:6px 0 0}
+.coat dt{font-weight:900;font-size:15px;margin-top:8px}
+.coat dt .q{display:inline;margin-left:8px;font-weight:400}
+.coat dd{margin:0}
+.coat li{padding:5px 0;font-size:14.5px;line-height:1.5}
+.coat li .chipst{display:inline-block;margin-left:4px}
+
 </style>
 
 
@@ -650,7 +690,7 @@ plan();
   .gen{break-before:page;background:none}
   .todo{break-inside:avoid;margin-top:4mm;padding:2.5mm 4mm}
   .todo h2{font-size:14pt}.todo h3{margin:2mm 0 0}
-  .todo label{padding:1.2mm 0;font-size:10.5pt}.todo .q{font-size:9pt}.todo .tdue{margin:1mm 0 0}
+  .todo label{padding:1.2mm 0;font-size:10.5pt}.coat li{padding:1mm 0;font-size:10pt}.todo .q{font-size:9pt}.todo .tdue{margin:1mm 0 0}
   .cam{break-before:page;border:0}
   #camMap{height:150mm}
   .cg{grid-template-columns:repeat(2,minmax(0,1fr))}
