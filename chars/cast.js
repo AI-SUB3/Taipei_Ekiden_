@@ -12,6 +12,8 @@
   // k：每 1px 人物高度要給元件多少寬度；dx、dy：把人物移到框的正中、腳踩框底（相對寬度）
   const CAST = {
     'Lulu':  { tag: 'mini-lulu',  file: 'mini-lulu.js',  k: 1.047, dx: -.012, dy: .022, acts: ['ya', 'wave', 'jump', 'drink'] },
+    '岑':    { tag: 'mini-cen',   file: 'mini-cen.js',   k: .930,  dx: .015,  dy: .017, acts: ['peace', 'wave', 'jump', 'drink'] },
+    '岢昕':  { tag: 'mini-kexin', file: 'mini-kexin.js', k: .930,  dx: .005,  dy: .017, acts: ['wave', 'peace', 'jump', 'drink'] },
     'Wan':   { tag: 'mini-wan',   file: 'mini-wan.js',   k: .930,  dx: -.008, dy: .017, acts: ['peace', 'wave', 'jump', 'drink'] },
     'Aaron': { tag: 'mini-aaron', file: 'mini-aaron.js', k: .844,  dx: .055,  dy: .013, acts: ['wave', 'jump', 'drink'] },
     'Lexie': { tag: 'mini-lexie', file: 'mini-lexie.js', k: .772,  dx: .010,  dy: .021, acts: ['thumbs', 'wave', 'drink'] },
