@@ -35,6 +35,7 @@ input.bad{border-color:var(--bad);background:light-dark(#fdecea,#3a1414)}
 .status{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
 .st{border-radius:12px;padding:12px 16px;border-left:6px solid}
 .st.A{background:var(--As);border-color:var(--A)}.st.B{background:var(--Bs);border-color:var(--B)}
+.st{display:flex;align-items:flex-end;gap:10px}.st .cast{flex:none}.stx{flex:1;min-width:0;padding-bottom:4px}
 .st b.big{display:block;font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.1}
 .st span{font-size:14px}
 .lead{margin-top:12px;font-size:clamp(18px,2.6vw,24px);font-weight:900}
@@ -219,12 +220,19 @@ function render(){
   // inputs
   // status
   const now=nowSec();
-  document.getElementById('status').innerHTML=T.map(t=>{ const k=lastDone(t); const nm=S.names[t];
+  const box=document.getElementById('status');
+  if(!box.children.length) box.innerHTML=T.map(t=>`<div class="st ${t}"><button type="button" class="cast" id="cast-${t}" data-name="${esc(S.names[t][0])}" data-state="idle" data-h="104"></button><div class="stx"></div></div>`).join('');
+  T.forEach(t=>{ const k=lastDone(t), started=S.start[t]!=null, done=k===4;
+    const idx=!started?0:done?4:k+1, b=document.getElementById('cast-'+t);
+    const want=(done?'done':started?'run':'wait')+idx;
+    if(window.EkidenCast&&b&&b._want!==want){ const first=b._want===undefined; b._want=want; EkidenCast.set(b,{name:S.names[t][idx],state:started&&!done?'run':'idle',play:done&&!first?'jump':undefined}); }
+  });
+  [...box.querySelectorAll('.stx')].forEach((x,j)=>{ x.innerHTML=[T[j]].map(t=>{ const k=lastDone(t); const nm=S.names[t];
     let big,sub;
     if(S.start[t]==null){ big='尚未起跑'; sub=`1棒 ${esc(nm[0])} 準備中`; }
     else if(k===4){ big=dur(cum(t,4)); sub=`完賽・預估 ${PRED[t]}（${cum(t,4)-predSec(t)<=0?'快':'慢'} ${dur(Math.abs(cum(t,4)-predSec(t)))}）`; }
     else { const runFrom=k<0?S.start[t]:S.arr[t][k]; const el=now-runFrom; big=`${k+2}棒 ${esc(nm[k+1])}`; sub=`${LEGS[k+1].a} → ${LEGS[k+1].b}`+(el!=null&&el>=0&&el<4*3600?`・本區已跑 <span class="num">${dur(el)}</span>`:'')+(k>=0?`・累計 ${dur(cum(t,k))}`:''); }
-    return `<div class="st ${t}"><span class="chip c${t}">${t} 隊</span><b class="big num">${big}</b><span>${sub}</span></div>`; }).join('');
+    return `<span class="chip c${t}">${t} 隊</span><b class="big num">${big}</b><span>${sub}</span>`; }).join(''); });
   // lead: latest common checkpoint
   let c=-1; for(let i=0;i<5;i++) if(cum('A',i)!=null&&cum('B',i)!=null) c=i;
   const L=document.getElementById('lead');
@@ -271,5 +279,6 @@ async function copy(s,label){ try{ await navigator.clipboard.writeText(s); msg.t
 document.getElementById('cp').addEventListener('click',()=>{ render(); copy(document.getElementById('txt').value,'速報文字'); });
 }
 </script>
+<script src="../chars/cast.js"></script>
 </body>
 </html>

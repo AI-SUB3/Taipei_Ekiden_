@@ -67,6 +67,11 @@ a{color:inherit}
   max-width:660px;margin:6px 0 0;background:var(--mk-bg);color:var(--mk-ink);padding:14px 12px 18px;border-top:1px solid var(--mk-rule)}
 .mk-h{font-size:24px;font-weight:900;margin:2px 0 26px;color:var(--mk-ink)}
 .mk-bar{color:#fff;font-weight:700;font-size:15px;padding:12px 8px;margin-bottom:22px}
+.mk-cast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:-6px 0 16px}
+.mk-cast>div{display:flex;flex-direction:column;align-items:center}
+.mk-cast .cast{--h:96px}
+.mk-cast small{font-size:12px;color:var(--mk-ink);opacity:.75;margin-top:2px}
+@media(max-width:480px){.mk-cast .cast{--h:68px}}
 .mk-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.35}
 .mk-t th,.mk-t td{border:1px solid var(--mk-line);padding:5px 5px}
 .mk-t th{background:#b8ad1f;color:#fff;font-weight:700;text-align:center;padding:9px 4px;font-size:14.5px;line-height:1.3}
@@ -136,6 +141,7 @@ const jname=r=>r.full?esc(r.full).replace(/ /g,'　'):esc(r.name);
 document.getElementById('teams').innerHTML=(pick?[pick]:[]).map(t=>`<section class="mk" id="team-${t.id}">
   <h2 class="mk-h">選手名鑑</h2>
   <div class="mk-bar" style="background:var(--${t.id})">${esc(t.name)}　第1回${esc(t.apps)}　前回${esc(t.prev)}</div>
+  <div class="mk-cast">${t.runners.map((r,i)=>`<div><button type="button" class="cast" data-name="${esc(r.name)}" data-state="idle"></button><small>${i+1}區</small></div>`).join('')}</div>
   <table class="mk-t">
     <colgroup><col style="width:9%"><col style="width:28%"><col style="width:9%"><col style="width:19%"><col style="width:35%"></colgroup>
     <thead><tr><th>區間</th><th>選手</th><th>資歷</th><th>出身</th><th>5000公尺記錄<br>★は5K配速換算</th></tr></thead>
@@ -146,5 +152,6 @@ document.getElementById('teams').innerHTML=(pick?[pick]:[]).map(t=>`<section cla
 </section>`).join('');
 }
 </script>
+<script src="../chars/cast.js"></script>
 </body>
 </html>
