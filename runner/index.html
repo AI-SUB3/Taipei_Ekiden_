@@ -130,17 +130,13 @@ button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:
 .duo>div{display:flex;align-items:flex-end;gap:6px}
 .duo .cast{--h:92px}
 .duo span{font-size:13px;line-height:1.3;padding-bottom:10px}.duo span b{display:block;font-size:11px;color:var(--mut)}
-@media print{.lu-h,.lu-h+p,.lineup,.duo{display:none}}
+@media print{.lineup,.duo{display:none}}
 .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .who span{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--card);font-size:15px}
 .who b{font-size:12px;color:var(--mut);font-weight:700}
 </style>
 <section class="band roster"><div class="wrap">
-  <h2>出賽名單</h2>
-  <p class="mut" style="margin:0">兩隊各五棒。距離欄大字是名單上的距離，小字是場勘量到的距離；預估時間照名單抄錄。</p>
-  <div class="scroll"><table class="rt" id="rt"></table></div>
-  <span class="diff" id="rdiff"></span>
-  <h3 class="lu-h">選手陣容</h3>
+  <h2>選手陣容</h2>
   <p class="small mut" style="margin:0">點人偶會做動作。</p>
   <div class="lineup" id="lineup"></div>
 </div></section>
@@ -321,10 +317,9 @@ document.getElementById('tot').textContent = `總長約 ${TOTAL.toFixed(2)} km�
 
 const ROSTER={A:{name:'A 隊',r:['Lulu','岑','Lexie','Wan','Aaron'],t:'2:16:48'},B:{name:'B 隊',r:['Anna','CT','安安','岢昕','阿泰'],t:'2:10:27'},dist:['6','5','5','3.3','4.5']};
 const hms=s=>s.split(':').reduce((a,v)=>a*60+(+v),0);
-{const dA=hms(ROSTER.A.t), dB=hms(ROSTER.B.t), dd=Math.abs(dA-dB);
+{
  document.getElementById('lineup').innerHTML=['A','B'].map(k=>`<div class="lu-team"><b>${ROSTER[k].name}</b><div class="lu-row">${ROSTER[k].r.map((n,i)=>`<div class="lu-card" style="border-color:${COL[i]}"><button type="button" class="cast" data-name="${n}" data-state="idle" data-facing="right"></button><strong>${n}</strong><small>${i+1}棒</small></div>`).join('')}</div></div>`).join('');
- document.getElementById('rt').innerHTML=`<thead><tr><th>棒次</th><th>A 隊</th><th>B 隊</th><th style="text-align:right">距離</th></tr></thead><tbody>${LEGS.map((l,i)=>`<tr><td class="bn"><span class="dot" style="background:${COL[i]}"></span><a href="#leg${i+1}">${i+1}棒</a></td><td class="nm">${ROSTER.A.r[i]}</td><td class="nm">${ROSTER.B.r[i]}</td><td class="n">${ROSTER.dist[i]} km<small>${l.plan?'推估':'場勘'} ${l.dist.toFixed(2)}</small></td></tr>`).join('')}</tbody><tfoot><tr><td class="small">預估總時間</td><td><b>${ROSTER.A.t}</b></td><td><b>${ROSTER.B.t}</b></td><td></td></tr></tfoot>`;
- document.getElementById('rdiff').textContent=`兩隊預估時間差 ${Math.floor(dd/60)} 分 ${dd%60} 秒（${dA>dB?'B':'A'} 隊較快）`;}
+ }
 
 // analysis renderers
 const stars=v=>{let s='';for(let k=1;k<=5;k++)s+=v>=k?'★':(v>=k-0.5?'⯪':'☆');return s;};
@@ -531,7 +526,7 @@ plan();
   body{font-size:10.5pt}
   .hero{grid-template-columns:minmax(0,1fr)!important;gap:4mm}
   #ov{height:178mm!important}
-  .roster{break-before:page}
+  .roster{display:none}
   .diffov{margin-top:6mm}.dv{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2mm}.dv a{padding:6px 8px}
   .ana{break-inside:auto}.ana-g{grid-template-columns:minmax(0,4fr) minmax(0,7fr)!important;gap:3mm 6mm}.bar,ol.sp li,ul.ft li{break-inside:avoid}ol.sp li{padding:3px 0}
   .scroll{overflow:visible}
