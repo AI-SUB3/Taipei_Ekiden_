@@ -7,7 +7,8 @@
 (() => {
   if (window.EkidenCast) return;
   const me = document.currentScript;
-  const base = me && me.src ? me.src.replace(/[^/]*$/, '') : '';
+  const base = me && me.src ? me.src.replace(/[?#].*$/, '').replace(/[^/]*$/, '') : '';
+  const ver = me && me.src && me.src.includes('?') ? me.src.slice(me.src.indexOf('?')).replace(/#.*$/, '') : '';
 
   // k：每 1px 人物高度要給元件多少寬度；dx、dy：把人物移到框的正中、腳踩框底（相對寬度）
   const CAST = {
@@ -25,8 +26,10 @@
   const ALIAS = { 'CT（Christina）': 'CT', 'Christina': 'CT', 'Leixe': 'Lexie', 'wan': 'Wan', 'aaron': 'Aaron', 'lulu': 'Lulu', 'anna': 'Anna' };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const loaded = {};
+  // 載入失敗（例如網站剛更新、檔案還沒上線）不會一直卡住：先顯示剪影，之後再試
   const load = c => loaded[c.file] ||= new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = base + c.file; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = base + c.file + ver; s.onload = ok;
+    s.onerror = () => { s.remove(); delete loaded[c.file]; no(); }; document.head.appendChild(s);
   });
 
   const css = `
@@ -57,8 +60,11 @@
       if (el.dataset.speed) fig.setAttribute('speed', el.dataset.speed);
       fig.style.width = w + 'px';
       fig.style.transform = `translate(${-50 + c.dx * 100}%, ${c.dy * 100}%)`;
-      el._fig = fig; el.appendChild(fig);
-    }).catch(() => {});
+      el.classList.remove('none'); el.innerHTML = ''; el._fig = fig; el.appendChild(fig);
+    }).catch(() => {
+      if (!el._fig) { el.classList.add('none'); el.innerHTML = SIL + '<span>載入中</span>'; }
+      clearTimeout(el._retry); el._retry = setTimeout(() => { if (el._seen) show(el); }, 4000);
+    });
   }
   function hide(el) { if (el._fig) { el._fig.remove(); el._fig = null; } }
 
