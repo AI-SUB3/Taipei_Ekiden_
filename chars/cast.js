@@ -21,7 +21,7 @@
     'Lexie': { tag: 'mini-lexie', file: 'mini-lexie.js', k: .772,  dx: .010,  dy: .021, acts: ['thumbs', 'wave', 'drink'] },
     'Anna':  { tag: 'mini-anna',  file: 'mini-anna.js',  k: .935,  dx: -.065, dy: .022, acts: ['cheer', 'wave', 'jump', 'drink'] },
     '安安':  { tag: 'mini-anan',  file: 'mini-anan.js',  k: .855,  dx: -.012, dy: .042, acts: ['thumbs', 'wave', 'jump', 'finish'] },
-    '阿泰':  { tag: 'mini-tai',   file: 'mini-tai.js',   k: .858,  dx: -.068, dy: .013, acts: ['yeah', 'gel', 'wave', 'jump', 'drink'] }
+    '阿泰':  { tag: 'mini-tai',   file: 'mini-tai.js',   k: .866,  dx: .003,  dy: .013, attrs: { outfit: 'night' }, acts: ['yeah', 'gel', 'wave', 'jump', 'drink'] }
   };
   const ALIAS = { 'CT（Christina）': 'CT', 'Christina': 'CT', 'Leixe': 'Lexie', 'wan': 'Wan', 'aaron': 'Aaron', 'lulu': 'Lulu', 'anna': 'Anna' };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,6 +55,7 @@
       const h = parseFloat(getComputedStyle(el).height) || 120, w = h * c.k;
       const fig = document.createElement(c.tag);
       fig.className = 'cast-fig';
+      if (c.attrs) for (const a in c.attrs) fig.setAttribute(a, c.attrs[a]);
       fig.setAttribute('state', calm.matches ? 'idle' : (el.dataset.state || 'idle'));
       fig.setAttribute('facing', el.dataset.facing || 'right');
       if (el.dataset.speed) fig.setAttribute('speed', el.dataset.speed);
