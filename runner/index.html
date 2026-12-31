@@ -46,9 +46,12 @@ a{color:inherit}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}#ov{height:min(110vw,520px)}}
 </style>
 <header class="band"><div class="wrap hero">
-  <div>
+  <div class="htop">
     <span class="ver">選手版</span>
     <h1>我們的台北驛傳</h1>
+    <a class="tt" href="../img/timetable.jpg" target="_blank" rel="noopener"><img src="../img/timetable.jpg" width="1600" height="800" alt="各棒接棒時間表：第1棒台視到福和橋 5.64 km，07:30 起跑；第2棒福和橋馬場町折返，07:55 到接棒點、08:10 起跑；第3棒福和橋到寶橋 5.51 km，08:30 到、08:45 起跑；第4棒寶橋到政大 3.63 km，09:00 到、09:20 起跑；第5棒政大到貓空站 4.92 km，09:10 到、09:40 起跑；終點貓空站全員集合合影。"></a>
+  </div>
+  <div>
     <p class="mut" style="margin:0">往路五棒：台視出發，經福和橋、寶橋、政大校門，一路爬上貓空站。第 1、3、4 棒依 12/6、第 2、5 棒依 12/7 的 Strava 場勘軌跡切分。</p>
     <div class="sash" id="sash"></div>
     <div class="kv" id="kv"></div>
@@ -170,11 +173,19 @@ ol.wp{list-style:none;padding:0;margin:0}
 ol.wp li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
 ol.wp li b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 ul.nt{padding-left:1.1em;margin:0}ul.nt li{margin:5px 0}
-.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 4px;max-width:900px}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 4px;max-width:1100px}
 .links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:10px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);text-decoration:none;font-size:18px;font-weight:700;line-height:1.3;transition:background .15s,color .15s}
 .links a:hover{background:var(--ink);color:var(--bg)}
 .links .nw{white-space:nowrap}
+.htop{grid-column:1/-1}
+.tt{display:block;margin:6px 0 4px;border-radius:14px;overflow:hidden;border:1px solid var(--line,rgba(127,127,127,.3));max-width:1100px}
+.tt img{display:block;width:100%;height:auto}
+.links .gpx{background:var(--ink);color:var(--bg)}
+.links .gpx:hover{background:var(--bg);color:var(--ink)}
+@media print{.tt{display:none}}
+
 .links a:focus-visible{outline:3px solid var(--l2);outline-offset:2px}
+@media(max-width:820px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.links{gap:8px}.links a{font-size:15px;min-height:56px;padding:8px 6px}}
 .prof{height:120px;margin-top:10px}
 /* analysis */
@@ -333,6 +344,7 @@ function anaHTML(i){const a=ANA[i];return `<div class="ana"><div class="ana-g">
 
 // leg sections
 {const st=v=>{let s='';for(let k=1;k<=5;k++)s+=v>=k?'★':(v>=k-0.5?'⯪':'☆');return s;}; document.getElementById('dv').innerHTML=LEGS.map((l,i)=>`<a href="#leg${i+1}" style="border-color:${COL[i]}"><b>${i+1}棒・${ANA[i].tag}</b><span class="stars" style="color:${COL[i]}">${st(ANA[i].overall)}</span><span>${l.dist.toFixed(2)} km・難度 ${ANA[i].overall.toFixed(1)}<br>${ANA[i].brief}</span></a>`).join('');}
+const GPXN=['台北驛傳_第1棒_台視-福和橋下.gpx','台北驛傳_第2棒_福和橋下折返.gpx','台北驛傳_第3棒_福和橋下-寶橋下.gpx','台北驛傳_第4棒_寶橋下-政大校門.gpx','台北驛傳_第5棒_政大校門-貓空站.gpx'];
 document.getElementById('legs').innerHTML = LEGS.map((l,i)=>{
   const A=ST[l.a], B=ST[l.b];
   const links = l.links || [[`起點街景：<span class="nw">${A.n}</span>`,SVU(A)],[`${i===4?'終點':'交棒點'}街景：<span class="nw">${B.n}</span>`,SVU(B)],[i===4?'終點地圖':'交棒點地圖',gm(B.ll)]];
@@ -342,7 +354,7 @@ document.getElementById('legs').innerHTML = LEGS.map((l,i)=>{
   <h2>${A.n} → ${l.a===l.b?'折返 → ':''}${B.n}・${l.dist.toFixed(2)} km</h2>
   <div class="duo">${['A','B'].map(k=>`<div><button type="button" class="cast" data-name="${ROSTER[k].r[i]}" data-state="run" data-facing="right"></button><span><b>${ROSTER[k].name}</b>${ROSTER[k].r[i]}</span></div>`).join('')}</div>
   <div class="who"><span><b>A 隊</b>${ROSTER.A.r[i]}</span><span><b>B 隊</b>${ROSTER.B.r[i]}</span><span><b>名單距離</b>${ROSTER.dist[i]} km</span></div>
-  <div class="links">${links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener"><span>${t}</span></a>`).join('')}</div>
+  <div class="links">${links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener"><span>${t}</span></a>`).join('')}<a class="gpx" href="../gpx/leg${i+1}.gpx" download="${GPXN[i]}"><span>下載 GPX 路線</span></a></div>
   ${l.plan?'<p class="planbar">預定路線：依 OpenStreetMap 路網推估，尚未場勘。12/7 場勘後換成實際軌跡。</p>':''}
   <div class="lg">
     <div class="ca"><div class="fig lm" id="m${i}"><svg></svg></div><div class="fig prof" id="pf${i}"><svg></svg></div></div>
